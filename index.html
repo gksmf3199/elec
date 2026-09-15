@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>옴의 법칙 가상 실험실 (Ohm's Law Virtual Lab)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                    },
+                    colors: {
+                        voltage: '#EF4444',
+                        current: '#3B82F6',
+                        resistance: '#10B981',
+                        circuitBg: '#0F172A',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom animations for circuit flow */
+        @keyframes flowDots {
+            0% { stroke-dashoffset: 40; }
+            100% { stroke-dashoffset: 0; }
+        }
+        .electron-flow {
+            stroke-dasharray: 8, 8;
+            animation: flowDots 1s linear infinite;
+        }
+        .electron-flow-reverse {
+            stroke-dasharray: 8, 8;
+            animation: flowDots 1s linear infinite reverse;
+        }
+        .meter-needle {
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-origin: 50px 50px;
+        }
+        .tab-btn.active {
+            border-bottom: 3px solid #3B82F6;
+            color: #3B82F6;
+            font-weight: 700;
+        }
+        /* Glassmorphism effects */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Navigation Header -->
+    <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-blue-600 p-2.5 rounded-xl text-white shadow-md">
+                        <i class="fa-solid fa-bolt text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold tracking-tight text-white">옴의 법칙 가상 실험실</h1>
+                        <p class="text-xs text-slate-400">Ohm's Law Interactive Physics Lab</p>
+                    </div>
+                </div>
+                <!-- Navigation Tabs -->
+                <nav class="hidden md:flex space-x-2 text-sm font-medium">
+                    <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn active px-4 py-3 flex items-center gap-2 transition">
+                        <i class="fa-solid fa-flask"></i> 가상 실험실
+                    </button>
+                    <button onclick="switchTab('theory')" id="tab-theory" class="tab-btn px-4 py-3 text-slate-400 hover:text-slate-200 flex items-center gap-2 transition">
+                        <i class="fa-solid fa-book-open"></i> 개념 원리
+                    </button>
+                    <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn px-4 py-3 text-slate-400 hover:text-slate-200 flex items-center gap-2 transition">
+                        <i class="fa-solid fa-puzzle-piece"></i> 응용 문제 퀴즈
+                    </button>
+                    <button onclick="switchTab('data')" id="tab-data" class="tab-btn px-4 py-3 text-slate-400 hover:text-slate-200 flex items-center gap-2 transition">
+                        <i class="fa-solid fa-table"></i> 실험 기록 및 분석
+                    </button>
+                </nav>
+            </div>
+        </div>
+        <!-- Mobile Navigation Menu -->
+        <div class="md:hidden flex justify-around border-t border-slate-800 text-xs py-2 bg-slate-900">
+            <button onclick="switchTab('lab')" id="mob-tab-lab" class="text-blue-400 font-bold flex flex-col items-center gap-1">
+                <i class="fa-solid fa-flask text-base"></i> 실험실
+            </button>
+            <button onclick="switchTab('theory')" id="mob-tab-theory" class="text-slate-400 flex flex-col items-center gap-1">
+                <i class="fa-solid fa-book-open text-base"></i> 개념
+            </button>
+            <button onclick="switchTab('quiz')" id="mob-tab-quiz" class="text-slate-400 flex flex-col items-center gap-1">
+                <i class="fa-solid fa-puzzle-piece text-base"></i> 퀴즈
+            </button>
+            <button onclick="switchTab('data')" id="mob-tab-data" class="text-slate-400 flex flex-col items-center gap-1">
+                <i class="fa-solid fa-table text-base"></i> 기록/분석
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
+
+        <!-- TAB 1: Virtual Laboratory -->
+        <section id="sec-lab" class="space-y-6">
+            
+            <!-- Step Guide Header -->
+            <div class="bg-blue-50 border-l-4 border-blue-600 p-4 rounded-r-xl shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <h2 class="font-bold text-blue-900 flex items-center gap-2 text-lg">
+                        <i class="fa-solid fa-circle-info text-blue-600"></i> 가상 실험 안내
+                    </h2>
+                    <p class="text-sm text-blue-800 mt-0.5" id="guide-text">
+                        건전지 개수(전압)와 저항을 조절하고, 스위치를 켜서 전류계와 전압계의 변화를 관찰해 보세요!
+                    </p>
+                </div>
+                <div class="flex gap-2 shrink-0">
+                    <button onclick="setPreset(1)" class="px-3 py-1.5 bg-white text-blue-700 border border-blue-300 rounded-lg text-xs font-semibold hover:bg-blue-100 transition shadow-sm">
+                        실험1: 전압과 전류
+                    </button>
+                    <button onclick="setPreset(2)" class="px-3 py-1.5 bg-white text-blue-700 border border-blue-300 rounded-lg text-xs font-semibold hover:bg-blue-100 transition shadow-sm">
+                        실험2: 저항과 전류
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Circuit Canvas Interactive Box (8 cols on lg) -->
+                <div class="lg:col-span-7 bg-slate-900 rounded-2xl p-4 sm:p-6 text-white shadow-xl flex flex-col justify-between relative overflow-hidden">
+                    <!-- Top Info Tag -->
+                    <div class="flex justify-between items-center mb-2 z-10">
+                        <span class="text-xs font-mono bg-slate-800 text-slate-300 px-3 py-1 rounded-full border border-slate-700 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Circuit Status: <span id="circuit-status-text" class="text-green-400 font-bold">CLOSED (ON)</span>
+                        </span>
+                        <button onclick="toggleSwitch()" id="circuit-switch-btn" class="px-4 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-slate-900 font-bold text-xs rounded-lg transition flex items-center gap-2 shadow-lg">
+                            <i class="fa-solid fa-power-off"></i> 스위치: ON
+                        </button>
+                    </div>
+
+                    <!-- SVG Circuit Diagram Visualization -->
+                    <div class="relative w-full aspect-[4/3] flex items-center justify-center my-2">
+                        <svg viewBox="0 0 600 450" class="w-full h-full max-h-[420px]">
+                            <!-- Main Circuit Wire Layer -->
+                            <rect x="80" y="80" width="440" height="280" rx="20" fill="none" stroke="#475569" stroke-width="8" />
+                            
+                            <!-- Animated Current/Electron Flow Wire Layer -->
+                            <rect id="wire-flow" x="80" y="80" width="440" height="280" rx="20" fill="none" stroke="#60A5FA" stroke-width="4" class="electron-flow" />
+
+                            <!-- Voltage Source (Batteries in Series) -->
+                            <g transform="translate(80, 220)">
+                                <!-- Battery Slot Background -->
+                                <rect x="-35" y="-55" width="70" height="110" fill="#1E293B" rx="8" stroke="#334155" stroke-width="2"/>
+                                <!-- Battery Visuals Dynamic Container -->
+                                <g id="battery-svg-group">
+                                    <!-- Dynamic Battery Elements inserted via JS -->
+                                </g>
+                                <text x="-45" y="0" fill="#EF4444" font-size="14" font-weight="bold" text-anchor="end" dominant-baseline="middle">전원 (+)</text>
+                                <text x="45" y="0" fill="#3B82F6" font-size="14" font-weight="bold" text-anchor="start" dominant-baseline="middle">(-)</text>
+                            </g>
+
+                            <!-- Switch Component (Top Wire) -->
+                            <g transform="translate(300, 80)">
+                                <circle cx="-40" cy="0" r="6" fill="#94A3B8" />
+                                <circle cx="40" cy="0" r="6" fill="#94A3B8" />
+                                <!-- Switch Lever -->
+                                <line id="switch-lever" x1="-40" y1="0" x2="38" y2="0" stroke="#F59E0B" stroke-width="6" stroke-linecap="round" class="transition-all duration-300"/>
+                                <text x="0" y="-18" fill="#CBD5E1" font-size="12" text-anchor="middle" font-weight="bold">스위치</text>
+                            </g>
+
+                            <!-- Ammeter Component (Right Wire - Series) -->
+                            <g transform="translate(520, 220)">
+                                <circle cx="0" cy="0" r="32" fill="#1E293B" stroke="#3B82F6" stroke-width="4" />
+                                <text x="0" y="-6" fill="#60A5FA" font-size="18" font-weight="extrabold" text-anchor="middle">A</text>
+                                <text x="0" y="14" fill="#93C5FD" font-size="11" font-weight="bold" text-anchor="middle" id="ammeter-svg-val">0.15 A</text>
+                                <text x="42" y="0" fill="#60A5FA" font-size="12" font-weight="bold" dominant-baseline="middle">전류계</text>
+                            </g>
+
+                            <!-- Resistor & Bulb Component (Bottom Wire) -->
+                            <g transform="translate(300, 360)">
+                                <!-- Resistor Box -->
+                                <rect x="-60" y="-16" width="120" height="32" fill="#334155" stroke="#10B981" stroke-width="3" rx="6"/>
+                                <!-- Resistor Color Bands -->
+                                <rect x="-35" y="-16" width="8" height="32" fill="#F59E0B" />
+                                <rect x="-15" y="-16" width="8" height="32" fill="#10B981" />
+                                <rect x="5" y="-16" width="8" height="32" fill="#EF4444" />
+                                <rect x="25" y="-16" width="8" height="32" fill="#D97706" />
+
+                                <text x="0" y="34" fill="#34D399" font-size="14" font-weight="bold" text-anchor="middle" id="resistor-svg-text">저항 (10 Ω)</text>
+
+                                <!-- Light Bulb Glowing Visual -->
+                                <g transform="translate(0, -60)">
+                                    <!-- Bulb Glow Effect -->
+                                    <circle id="bulb-glow" cx="0" cy="0" r="30" fill="#FBBF24" opacity="0.6" class="transition-all duration-300 filter blur-sm"/>
+                                    <!-- Bulb Glass -->
+                                    <circle cx="0" cy="0" r="18" fill="rgba(255,255,255,0.2)" stroke="#FCD34D" stroke-width="2"/>
+                                    <!-- Filament -->
+                                    <path d="M-6 8 L-3 -4 L3 -4 L6 8" fill="none" stroke="#F59E0B" stroke-width="2"/>
+                                    <!-- Base -->
+                                    <rect x="-8" y="18" width="16" height="8" fill="#64748B" rx="2"/>
+                                </g>
+                            </g>
+
+                            <!-- Voltmeter Component (Parallel Connection to Resistor) -->
+                            <g transform="translate(300, 240)">
+                                <!-- Voltmeter Lines (Parallel Wires) -->
+                                <path d="M-120 120 L-120 0 L-35 0" fill="none" stroke="#EF4444" stroke-width="2" stroke-dasharray="4,4"/>
+                                <path d="M120 120 L120 0 L35 0" fill="none" stroke="#EF4444" stroke-width="2" stroke-dasharray="4,4"/>
+                                
+                                <circle cx="0" cy="0" r="30" fill="#1E293B" stroke="#EF4444" stroke-width="4" />
+                                <text x="0" y="-5" fill="#F87171" font-size="18" font-weight="extrabold" text-anchor="middle">V</text>
+                                <text x="0" y="14" fill="#FCA5A5" font-size="11" font-weight="bold" text-anchor="middle" id="voltmeter-svg-val">1.5 V</text>
+                                <text x="0" y="-38" fill="#F87171" font-size="12" font-weight="bold" text-anchor="middle">전압계 (병렬)</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Flow Direction & Key Info Bottom Bar -->
+                    <div class="grid grid-cols-3 gap-2 text-center text-xs bg-slate-800/80 p-3 rounded-xl border border-slate-700">
+                        <div>
+                            <span class="text-slate-400 block">전자 이동 방향</span>
+                            <span class="text-blue-400 font-semibold flex items-center justify-center gap-1">
+                                (-)극 <i class="fa-solid fa-arrow-right text-[10px]"></i> (+)극
+                            </span>
+                        </div>
+                        <div>
+                            <span class="text-slate-400 block">전류 방향</span>
+                            <span class="text-red-400 font-semibold flex items-center justify-center gap-1">
+                                (+)극 <i class="fa-solid fa-arrow-right text-[10px]"></i> (-)극
+                            </span>
+                        </div>
+                        <div>
+                            <span class="text-slate-400 block">회로 총 저항</span>
+                            <span id="summary-resistance-display" class="text-emerald-400 font-bold">10 Ω</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Control Panel & Live Meters (5 cols on lg) -->
+                <div class="lg:col-span-5 space-y-5">
+                    
+                    <!-- Control Sliders/Buttons Card -->
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-6">
+                        <h3 class="font-bold text-slate-800 text-base border-b pb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-blue-600"></i> 회로 구성요소 조절기
+                        </h3>
+
+                        <!-- 1. Voltage Control (Batteries) -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <label class="text-sm font-bold text-slate-700 flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-voltage inline-block"></span>
+                                    전압 (1.5V 건전지 직렬 연결)
+                                </label>
+                                <span class="text-lg font-extrabold text-voltage" id="voltage-text">1.5 V</span>
+                            </div>
+                            
+                            <div class="flex items-center gap-3">
+                                <button onclick="changeBatteryCount(-1)" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-lg flex items-center justify-center transition active:scale-95 shadow-sm border border-slate-200">
+                                    <i class="fa-solid fa-minus"></i>
+                                </button>
+                                
+                                <!-- Battery Count Visual Indicators -->
+                                <div id="battery-pills-container" class="flex-grow flex justify-center gap-1.5 py-2 px-3 bg-slate-50 rounded-xl border border-slate-200 min-h-[44px] items-center">
+                                    <!-- Rendered dynamically -->
+                                </div>
+
+                                <button onclick="changeBatteryCount(1)" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-lg flex items-center justify-center transition active:scale-95 shadow-sm border border-slate-200">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                            <p class="text-xs text-slate-500 text-right">건전지 1개 = 1.5V (최대 4개 = 6.0V)</p>
+                        </div>
+
+                        <!-- 2. Resistance Control -->
+                        <div class="space-y-2 pt-2 border-t border-slate-100">
+                            <div class="flex justify-between items-center">
+                                <label class="text-sm font-bold text-slate-700 flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-resistance inline-block"></span>
+                                    저항 선택
+                                </label>
+                                <span class="text-lg font-extrabold text-resistance" id="resistance-text">10 Ω</span>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-2">
+                                <button onclick="setResistance(10)" id="btn-r-10" class="py-2.5 rounded-xl font-bold text-sm border-2 transition bg-emerald-50 border-emerald-500 text-emerald-700 shadow-sm">
+                                    10 Ω
+                                </button>
+                                <button onclick="setResistance(20)" id="btn-r-20" class="py-2.5 rounded-xl font-bold text-sm border-2 border-slate-200 text-slate-600 hover:bg-slate-50 transition">
+                                    20 Ω
+                                </button>
+                                <button onclick="setResistance(30)" id="btn-r-30" class="py-2.5 rounded-xl font-bold text-sm border-2 border-slate-200 text-slate-600 hover:bg-slate-50 transition">
+                                    30 Ω
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Record Data Button -->
+                        <div class="pt-2">
+                            <button onclick="recordCurrentData()" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition shadow-md hover:shadow-lg flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-plus-circle"></i> 현재 측정값 실험 기록표에 추가
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Digital Gauge Dashboard -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <!-- Voltmeter Card -->
+                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-1.5 h-full bg-voltage"></div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-bold text-slate-500">전압계 (Voltmeter)</span>
+                                <span class="bg-red-100 text-voltage font-bold px-2 py-0.5 rounded text-[10px]">V</span>
+                            </div>
+                            <div class="my-3 text-center">
+                                <div class="text-3xl font-extrabold text-slate-800 tracking-tight" id="meter-voltage-val">1.50</div>
+                                <div class="text-xs text-slate-400 font-medium">볼트 (V)</div>
+                            </div>
+                            <div class="bg-slate-100 rounded-lg p-1.5 text-center text-[11px] text-slate-600 font-semibold">
+                                저항 양단의 전위차
+                            </div>
+                        </div>
+
+                        <!-- Ammeter Card -->
+                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-1.5 h-full bg-current"></div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-bold text-slate-500">전류계 (Ammeter)</span>
+                                <span class="bg-blue-100 text-current font-bold px-2 py-0.5 rounded text-[10px]">A</span>
+                            </div>
+                            <div class="my-3 text-center">
+                                <div class="text-3xl font-extrabold text-slate-800 tracking-tight" id="meter-current-val">0.15</div>
+                                <div class="text-xs text-slate-400 font-medium">암페어 (A) <span class="text-blue-600 font-semibold" id="meter-ma-val">(150 mA)</span></div>
+                            </div>
+                            <div class="bg-slate-100 rounded-lg p-1.5 text-center text-[11px] text-slate-600 font-semibold">
+                                회로 흐름 전류의 세기
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TAB 2: Ohm's Law Theory & Concept -->
+        <section id="sec-theory" class="hidden space-y-6">
+            
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-6">
+                <div class="border-b pb-4">
+                    <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-graduation-cap text-blue-600"></i> 옴의 법칙(Ohm's Law)이란?
+                    </h2>
+                    <p class="text-slate-600 text-sm mt-1">
+                        독일의 물리학자 옴(Georg Simon Ohm)이 발견한 법칙으로, **회로에 흐르는 전류의 세기는 전압에 비례하고, 저항에 반비례**한다는 전기학의 가장 기본 법칙입니다.
+                    </p>
+                </div>
+
+                <!-- Interactive Ohm's Law Triangle -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center py-4">
+                    <div class="flex flex-col items-center justify-center bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                        <h3 class="font-bold text-slate-700 mb-4 text-center">옴의 법칙 공식 삼각형 (클릭해 보세요!)</h3>
+                        
+                        <!-- Triangle SVG Graphic -->
+                        <div class="relative w-64 h-56">
+                            <svg viewBox="0 0 200 180" class="w-full h-full drop-shadow-md">
+                                <!-- Outer Triangle -->
+                                <polygon points="100,10 10,170 190,170" fill="#F8FAFC" stroke="#64748B" stroke-width="4"/>
+                                <!-- Horizontal Line -->
+                                <line x1="45" y1="90" x2="155" y2="90" stroke="#64748B" stroke-width="4"/>
+                                <!-- Vertical Line -->
+                                <line x1="100" y1="90" x2="100" y2="170" stroke="#64748B" stroke-width="4"/>
+                            </svg>
+
+                            <!-- Interactive Formula Buttons over Triangle -->
+                            <button onclick="showFormulaExplanation('V')" class="absolute top-[28px] left-[78px] w-12 h-12 bg-red-500 hover:bg-red-600 text-white rounded-full font-extrabold text-xl shadow-lg transition transform hover:scale-110 flex items-center justify-center">
+                                V
+                            </button>
+                            <button onclick="showFormulaExplanation('I')" class="absolute bottom-[20px] left-[35px] w-12 h-12 bg-blue-500 hover:bg-blue-600 text-white rounded-full font-extrabold text-xl shadow-lg transition transform hover:scale-110 flex items-center justify-center">
+                                I
+                            </button>
+                            <button onclick="showFormulaExplanation('R')" class="absolute bottom-[20px] right-[35px] w-12 h-12 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full font-extrabold text-xl shadow-lg transition transform hover:scale-110 flex items-center justify-center">
+                                R
+                            </button>
+
+                            <!-- Multiplication & Division symbols -->
+                            <span class="absolute bottom-[32px] left-[93px] text-slate-400 font-bold text-lg">×</span>
+                            <span class="absolute top-[70px] left-[70px] text-slate-400 font-bold text-sm">÷</span>
+                            <span class="absolute top-[70px] right-[70px] text-slate-400 font-bold text-sm">÷</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-3 text-center">구하고자 하는 기호를 구하면 공식이 나타납니다.</p>
+                    </div>
+
+                    <!-- Dynamic Explanation Box -->
+                    <div id="formula-explanation-box" class="bg-blue-50 border border-blue-200 rounded-2xl p-6 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-xl">V</span>
+                            <div>
+                                <h4 class="font-bold text-blue-900 text-lg">전압 (Voltage, V)</h4>
+                                <p class="text-xs text-blue-700">단위: 볼트 (V)</p>
+                            </div>
+                        </div>
+                        <div class="text-3xl font-extrabold text-blue-900 font-mono py-2 bg-white rounded-xl text-center border border-blue-200 shadow-inner">
+                            V = I × R
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            **전압**은 회로에 전류를 흐르게 하는 능력(전기적 압력)입니다. 전류($I$)와 저항($R$)을 곱하여 구할 수 있습니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 3 Core Physical Quantities Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t">
+                    <div class="p-4 rounded-xl bg-red-50 border border-red-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="font-bold text-red-800 text-base">⚡ 전압 (Voltage)</h4>
+                            <span class="bg-red-200 text-red-800 text-xs font-bold px-2 py-0.5 rounded">기호: V</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-2">전류를 흐르게 하는 능력 (전기적 압력 차이)</p>
+                        <p class="text-xs font-semibold text-red-700">기본 단위: V (볼트)</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-blue-50 border border-blue-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="font-bold text-blue-800 text-base">🌊 전류 (Current)</h4>
+                            <span class="bg-blue-200 text-blue-800 text-xs font-bold px-2 py-0.5 rounded">기호: I</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-2">1초 동안 회로의 한 단면을 흐르는 전하의 양</p>
+                        <p class="text-xs font-semibold text-blue-700">기본 단위: A (암페어), mA (밀리아폐어)</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="font-bold text-emerald-800 text-base">🧱 저항 (Resistance)</h4>
+                            <span class="bg-emerald-200 text-emerald-800 text-xs font-bold px-2 py-0.5 rounded">기호: R</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-2">전류의 흐름을 방해하는 정도</p>
+                        <p class="text-xs font-semibold text-emerald-700">기본 단위: Ω (옴)</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TAB 3: Interactive Ohm's Law Quiz -->
+        <section id="sec-quiz" class="hidden space-y-6">
+            
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-6">
+                <!-- Header Score Bar -->
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b pb-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-puzzle-piece text-blue-600"></i> 도전! 옴의 법칙 응용 퀴즈
+                        </h2>
+                        <p class="text-slate-600 text-sm mt-1">전압, 전류, 저항 중 2가지 요소를 이용하여 나머지 하나를 계산해 보세요.</p>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="bg-slate-100 px-4 py-2 rounded-xl text-center">
+                            <span class="text-xs text-slate-500 block">연속 정답</span>
+                            <span class="text-lg font-extrabold text-blue-600" id="quiz-streak">0회</span>
+                        </div>
+                        <div class="bg-slate-100 px-4 py-2 rounded-xl text-center">
+                            <span class="text-xs text-slate-500 block">맞힌 점수</span>
+                            <span class="text-lg font-extrabold text-emerald-600" id="quiz-score">0점</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quiz Card Box -->
+                <div class="max-w-2xl mx-auto bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 relative shadow-inner">
+                    
+                    <div class="flex justify-between items-center">
+                        <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full" id="quiz-type-badge">
+                            문제 유형: 전류(I) 구하기
+                        </span>
+                        <button onclick="generateNewQuiz()" class="text-xs text-slate-500 hover:text-blue-600 font-semibold flex items-center gap-1">
+                            <i class="fa-solid fa-rotate"></i> 다른 문제 불러오기
+                        </button>
+                    </div>
+
+                    <!-- Problem Description -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                        <p class="text-base font-semibold text-slate-800 leading-relaxed" id="quiz-question-text">
+                            어떤 전기 회로에 <strong>3.0 V</strong>의 전압이 걸려 있고, 회로의 저항이 <strong>20 Ω</strong>일 때, 회로에 흐르는 전류의 세기(I)는 몇 A일까요?
+                        </p>
+                    </div>
+
+                    <!-- User Answer Input Form -->
+                    <div class="space-y-4">
+                        <label class="block text-sm font-bold text-slate-700" id="quiz-input-label">정답 입력 (A):</label>
+                        <div class="flex gap-3">
+                            <input type="number" step="any" id="quiz-user-input" placeholder="숫자만 입력하세요" class="flex-grow px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-blue-500 focus:outline-none font-bold text-lg text-slate-800 shadow-sm">
+                            <button onclick="checkQuizAnswer()" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition shadow-md shrink-0">
+                                정답 확인
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Answer Result Feedback Box -->
+                    <div id="quiz-feedback-box" class="hidden p-4 rounded-xl border space-y-2">
+                        <!-- Rendered via JS (Success or Error with Explanation) -->
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TAB 4: Data Recording & Graphing -->
+        <section id="sec-data" class="hidden space-y-6">
+            
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b pb-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line text-blue-600"></i> 실험 데이터 기록 및 V-I 그래프 분석
+                        </h2>
+                        <p class="text-slate-600 text-sm mt-1">가상 실험실에서 기록한 측정값을 표와 그래프로 분석해 보세요.</p>
+                    </div>
+                    <button onclick="clearExperimentData()" class="px-3 py-1.5 bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-red-600 border border-slate-300 rounded-lg text-xs font-semibold transition">
+                        <i class="fa-solid fa-trash-can"></i> 데이터 초기화
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    
+                    <!-- Recorded Data Table (5 cols) -->
+                    <div class="lg:col-span-5 space-y-3">
+                        <h3 class="font-bold text-slate-700 text-sm flex items-center justify-between">
+                            <span>📋 측정 데이터 목록</span>
+                            <span class="text-xs text-slate-400 font-normal">총 <span id="data-count">0</span>건</span>
+                        </h3>
+                        
+                        <div class="overflow-x-auto border border-slate-200 rounded-xl shadow-sm max-h-[350px]">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-slate-100 text-slate-700 font-bold border-b text-xs uppercase">
+                                    <tr>
+                                        <th class="px-3 py-2.5">회차</th>
+                                        <th class="px-3 py-2.5">전압(V)</th>
+                                        <th class="px-3 py-2.5">저항(Ω)</th>
+                                        <th class="px-3 py-2.5">전류(A)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="experiment-data-table-body" class="divide-y divide-slate-100 font-medium">
+                                    <!-- Dynamic rows -->
+                                    <tr class="text-center text-slate-400 py-6">
+                                        <td colspan="4" class="py-8 text-xs">
+                                            기록된 데이터가 없습니다.<br>'가상 실험실'에서 측정값을 추가해 보세요!
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- V-I Graph Container (7 cols) -->
+                    <div class="lg:col-span-7 bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <h3 class="font-bold text-slate-700 text-sm">📈 전압-전류 (V - I) 관계 그래프</h3>
+                        <p class="text-xs text-slate-500">저항별 전압에 따른 전류의 변화를 그래프로 확인할 수 있습니다.</p>
+                        
+                        <div class="w-full h-[300px] relative">
+                            <canvas id="viChart"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-6 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-2">
+            <p class="font-medium text-slate-300">옴의 법칙(Ohm's Law) 가상 실험실 시뮬레이터</p>
+            <p class="text-slate-500">지능형 과학교육용 인터랙티브 웹 앱 | V = I × R</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Global Circuit State Variable
+        const state = {
+            batteryCount: 1,      // 1 to 4 (Each 1.5V)
+            resistance: 10,       // 10, 20, 30 Ohms
+            isSwitchOn: true,     // Switch open/closed state
+            quiz: {
+                v: 0,
+                i: 0,
+                r: 0,
+                target: 'I',     // 'I', 'V', 'R'
+                correctAnswer: 0,
+                streak: 0,
+                score: 0
+            },
+            history: []           // Recorded experiment data
+        };
+
+        // Chart.js instance variable
+        let viChartInstance = null;
+
+        window.onload = function() {
+            renderBatteryVisuals();
+            updateCircuitSimulation();
+            generateNewQuiz();
+            initChart();
+        };
+
+        // Switch Tab Navigation
+        function switchTab(tabId) {
+            const tabs = ['lab', 'theory', 'quiz', 'data'];
+            tabs.forEach(t => {
+                const sec = document.getElementById(`sec-${t}`);
+                const btn = document.getElementById(`tab-${t}`);
+                const mobBtn = document.getElementById(`mob-tab-${t}`);
+
+                if (t === tabId) {
+                    sec.classList.remove('hidden');
+                    if (btn) btn.classList.add('active', 'text-blue-600');
+                    if (mobBtn) {
+                        mobBtn.classList.add('text-blue-400', 'font-bold');
+                        mobBtn.classList.remove('text-slate-400');
+                    }
+                } else {
+                    sec.classList.add('hidden');
+                    if (btn) btn.classList.remove('active', 'text-blue-600');
+                    if (mobBtn) {
+                        mobBtn.classList.remove('text-blue-400', 'font-bold');
+                        mobBtn.classList.add('text-slate-400');
+                    }
+                }
+            });
+
+            // Re-render chart if switching to data tab
+            if (tabId === 'data' && viChartInstance) {
+                setTimeout(() => {
+                    viChartInstance.resize();
+                    updateChartData();
+                }, 100);
+            }
+        }
+
+        // Change Battery Count (1.5V each)
+        function changeBatteryCount(delta) {
+            const newCount = state.batteryCount + delta;
+            if (newCount >= 1 && newCount <= 4) {
+                state.batteryCount = newCount;
+                renderBatteryVisuals();
+                updateCircuitSimulation();
+            }
+        }
+
+        // Set Resistance Value
+        function setResistance(val) {
+            state.resistance = val;
+            
+            // Update UI Button Styles
+            [10, 20, 30].forEach(r => {
+                const btn = document.getElementById(`btn-r-${r}`);
+                if (r === val) {
+                    btn.className = "py-2.5 rounded-xl font-bold text-sm border-2 transition bg-emerald-50 border-emerald-500 text-emerald-700 shadow-sm";
+                } else {
+                    btn.className = "py-2.5 rounded-xl font-bold text-sm border-2 border-slate-200 text-slate-600 hover:bg-slate-50 transition";
+                }
+            });
+
+            updateCircuitSimulation();
+        }
+
+        // Toggle Switch Open/Closed
+        function toggleSwitch() {
+            state.isSwitchOn = !state.isSwitchOn;
+            const btn = document.getElementById('circuit-switch-btn');
+            const statusText = document.getElementById('circuit-status-text');
+            const switchLever = document.getElementById('switch-lever');
+
+            if (state.isSwitchOn) {
+                btn.className = "px-4 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-slate-900 font-bold text-xs rounded-lg transition flex items-center gap-2 shadow-lg";
+                btn.innerHTML = `<i class="fa-solid fa-power-off"></i> 스위치: ON`;
+                statusText.innerText = "CLOSED (ON)";
+                statusText.className = "text-green-400 font-bold";
+                switchLever.setAttribute('y2', '0');
+            } else {
+                btn.className = "px-4 py-1.5 bg-red-500 hover:bg-red-600 text-white font-bold text-xs rounded-lg transition flex items-center gap-2 shadow-lg";
+                btn.innerHTML = `<i class="fa-solid fa-power-off"></i> 스위치: OFF`;
+                statusText.innerText = "OPEN (OFF)";
+                statusText.className = "text-red-400 font-bold";
+                switchLever.setAttribute('y2', '-30');
+            }
+
+            updateCircuitSimulation();
+        }
+
+        // Render Batteries in SVG
+        function renderBatteryVisuals() {
+            const container = document.getElementById('battery-pills-container');
+            const svgGroup = document.getElementById('battery-svg-group');
+            
+            container.innerHTML = '';
+            svgGroup.innerHTML = '';
+
+            const voltage = (state.batteryCount * 1.5).toFixed(1);
+            document.getElementById('voltage-text').innerText = `${voltage} V`;
+
+            for (let i = 0; i < state.batteryCount; i++) {
+                // UI Pills
+                const pill = document.createElement('span');
+                pill.className = "px-2.5 py-1 bg-red-100 text-voltage font-bold text-xs rounded-md border border-red-300 flex items-center gap-1 shadow-sm";
+                pill.innerHTML = `<i class="fa-solid fa-car-battery text-[10px]"></i> 1.5V`;
+                container.appendChild(pill);
+
+                // SVG Battery Visuals
+                const offsetY = (i - (state.batteryCount - 1) / 2) * 22;
+                const battG = document.createElementNS("http://www.w3.org/2000/svg", "g");
+                battG.setAttribute("transform", `translate(0, ${offsetY})`);
+                
+                battG.innerHTML = `
+                    <!-- Long Plate (+ Pole) -->
+                    <line x1="-15" y1="0" x2="15" y2="0" stroke="#EF4444" stroke-width="4"/>
+                    <!-- Short Plate (- Pole) -->
+                    <line x1="-8" y1="8" x2="8" y2="8" stroke="#3B82F6" stroke-width="6"/>
+                `;
+                svgGroup.appendChild(battG);
+            }
+        }
+
+        // Update Circuit Dynamic Values, Meters and Animations
+        function updateCircuitSimulation() {
+            const voltage = state.isSwitchOn ? (state.batteryCount * 1.5) : 0;
+            const resistance = state.resistance;
+            const current = state.isSwitchOn ? (voltage / resistance) : 0; // Current I = V / R
+
+            // Text Updates
+            document.getElementById('resistance-text').innerText = `${resistance} Ω`;
+            document.getElementById('summary-resistance-display').innerText = `${resistance} Ω`;
+
+            // Meters Update
+            document.getElementById('meter-voltage-val').innerText = voltage.toFixed(2);
+            document.getElementById('voltmeter-svg-val').innerText = `${voltage.toFixed(1)} V`;
+
+            document.getElementById('meter-current-val').innerText = current.toFixed(2);
+            document.getElementById('meter-ma-val').innerText = `(${(current * 1000).toFixed(0)} mA)`;
+            document.getElementById('ammeter-svg-val').innerText = `${current.toFixed(2)} A`;
+
+            document.getElementById('resistor-svg-text').innerText = `저항 (${resistance} Ω)`;
+
+            // Wire Electron Flow Animation Speed
+            const wireFlow = document.getElementById('wire-flow');
+            if (!state.isSwitchOn || current === 0) {
+                wireFlow.style.display = "none";
+            } else {
+                wireFlow.style.display = "block";
+                // Higher current = Faster animation (shorter duration)
+                const duration = Math.max(0.2, 1.5 - (current * 2));
+                wireFlow.style.animationDuration = `${duration}s`;
+            }
+
+            // Bulb Glow Effect Update
+            const bulbGlow = document.getElementById('bulb-glow');
+            if (state.isSwitchOn && current > 0) {
+                const opacity = Math.min(1.0, 0.2 + (current * 1.5));
+                const radius = 20 + (current * 30);
+                bulbGlow.setAttribute('opacity', opacity.toFixed(2));
+                bulbGlow.setAttribute('r', radius.toFixed(0));
+            } else {
+                bulbGlow.setAttribute('opacity', '0.1');
+                bulbGlow.setAttribute('r', '18');
+            }
+        }
+
+        // Preset Guided Experiments
+        function setPreset(num) {
+            if (num === 1) {
+                // Preset 1: Constant Resistance (10Ω), Vary Voltage
+                setResistance(10);
+                state.batteryCount = 1;
+                renderBatteryVisuals();
+                state.isSwitchOn = true;
+                document.getElementById('guide-text').innerText = "실험 1: 저항을 10Ω으로 고정하고, 건전지 개수(1.5V → 3.0V → 4.5V)를 늘려가며 전류계의 변화를 기록해 보세요! (전압과 전류는 직비례)";
+            } else if (num === 2) {
+                // Preset 2: Constant Voltage (3.0V), Vary Resistance
+                state.batteryCount = 2; // 3V
+                renderBatteryVisuals();
+                setResistance(10);
+                state.isSwitchOn = true;
+                document.getElementById('guide-text').innerText = "실험 2: 전압을 3.0V로 고정하고, 저항(10Ω → 20Ω → 30Ω)을 바꿔가며 전류계의 변화를 기록해 보세요! (저항과 전류는 반비례)";
+            }
+            updateCircuitSimulation();
+        }
+
+        // Formula Explanation
+        function showFormulaExplanation(type) {
+            const box = document.getElementById('formula-explanation-box');
+            if (type === 'V') {
+                box.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center font-bold text-xl">V</span>
+                        <div>
+                            <h4 class="font-bold text-red-900 text-lg">전압 (Voltage, V) 구하기</h4>
+                            <p class="text-xs text-red-700">단위: 볼트 (V)</p>
+                        </div>
+                    </div>
+                    <div class="text-3xl font-extrabold text-red-900 font-mono py-2 bg-white rounded-xl text-center border border-red-200 shadow-inner">
+                        V = I × R
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        <strong>전압(V)</strong>을 구하려면 **전류(I)**와 **저항(R)**을 서로 곱해줍니다.<br>
+                        예) 전류가 0.3A이고 저항이 10Ω이면? V = 0.3 × 10 = <strong>3V</strong>
+                    </p>
+                `;
+            } else if (type === 'I') {
+                box.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-xl">I</span>
+                        <div>
+                            <h4 class="font-bold text-blue-900 text-lg">전류 (Current, I) 구하기</h4>
+                            <p class="text-xs text-blue-700">단위: 암페어 (A)</p>
+                        </div>
+                    </div>
+                    <div class="text-3xl font-extrabold text-blue-900 font-mono py-2 bg-white rounded-xl text-center border border-blue-200 shadow-inner">
+                        I = V ÷ R
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        <strong>전류(I)</strong>를 구하려면 **전압(V)**을 **저항(R)**으로 나눠줍니다.<br>
+                        예) 전압이 6V이고 저항이 20Ω이면? I = 6 ÷ 20 = <strong>0.3A</strong>
+                    </p>
+                `;
+            } else if (type === 'R') {
+                box.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-xl">R</span>
+                        <div>
+                            <h4 class="font-bold text-emerald-900 text-lg">저항 (Resistance, R) 구하기</h4>
+                            <p class="text-xs text-emerald-700">단위: 옴 (Ω)</p>
+                        </div>
+                    </div>
+                    <div class="text-3xl font-extrabold text-emerald-900 font-mono py-2 bg-white rounded-xl text-center border border-emerald-200 shadow-inner">
+                        R = V ÷ I
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        <strong>저항(R)</strong>을 구하려면 **전압(V)**을 **전류(I)**로 나눠줍니다.<br>
+                        예) 전압이 4.5V이고 전류가 0.15A이면? R = 4.5 ÷ 0.15 = <strong>30Ω</strong>
+                    </p>
+                `;
+            }
+        }
+
+        // Generate Quiz Problem
+        function generateNewQuiz() {
+            const types = ['I', 'V', 'R'];
+            const target = types[Math.floor(Math.random() * types.length)];
+            
+            // Nice round physics numbers
+            const possibleVoltages = [1.5, 3.0, 4.5, 6.0, 9.0, 12.0];
+            const possibleResistances = [10, 20, 30, 40, 50, 60, 100];
+
+            const v = possibleVoltages[Math.floor(Math.random() * possibleVoltages.length)];
+            const r = possibleResistances[Math.floor(Math.random() * possibleResistances.length)];
+            const i = parseFloat((v / r).toFixed(3));
+
+            state.quiz.v = v;
+            state.quiz.r = r;
+            state.quiz.i = i;
+            state.quiz.target = target;
+
+            const badge = document.getElementById('quiz-type-badge');
+            const qText = document.getElementById('quiz-question-text');
+            const inputLabel = document.getElementById('quiz-input-label');
+            const feedbackBox = document.getElementById('quiz-feedback-box');
+            
+            document.getElementById('quiz-user-input').value = '';
+            feedbackBox.className = "hidden p-4 rounded-xl border space-y-2";
+
+            if (target === 'I') {
+                badge.innerText = "문제 유형: 전류(I) 구하기";
+                qText.innerHTML = `회로에 <strong>${v} V</strong>의 전압이 걸려 있고, 저항이 <strong>${r} Ω</strong>일 때, 회로에 흐르는 <strong>전류(I)</strong>는 몇 A인가요?`;
+                inputLabel.innerText = "정답 입력 (단위: A)";
+                state.quiz.correctAnswer = i;
+            } else if (target === 'V') {
+                badge.innerText = "문제 유형: 전압(V) 구하기";
+                qText.innerHTML = `회로에 <strong>${i} A</strong>의 전류가 흐르고 있고, 저항이 <strong>${r} Ω</strong>일 때, 걸려 있는 <strong>전압(V)</strong>은 몇 V인가요?`;
+                inputLabel.innerText = "정답 입력 (단위: V)";
+                state.quiz.correctAnswer = v;
+            } else if (target === 'R') {
+                badge.innerText = "문제 유형: 저항(R) 구하기";
+                qText.innerHTML = `회로에 <strong>${v} V</strong>의 전압이 걸릴 때 <strong>${i} A</strong>의 전류가 흐릅니다. 회로의 <strong>저항(R)</strong>은 몇 Ω인가요?`;
+                inputLabel.innerText = "정답 입력 (단위: Ω)";
+                state.quiz.correctAnswer = r;
+            }
+        }
+
+        // Check Quiz Answer
+        function checkQuizAnswer() {
+            const userInput = parseFloat(document.getElementById('quiz-user-input').value);
+            const feedbackBox = document.getElementById('quiz-feedback-box');
+            const target = state.quiz.target;
+            const correctVal = state.quiz.correctAnswer;
+
+            if (isNaN(userInput)) {
+                feedbackBox.className = "p-4 rounded-xl border border-amber-300 bg-amber-50 text-amber-800 text-sm font-medium";
+                feedbackBox.innerHTML = "<i class='fa-solid fa-triangle-exclamation'></i> 숫자를 입력해 주세요!";
+                return;
+            }
+
+            // Margin of error allowance for floating points
+            const isCorrect = Math.abs(userInput - correctVal) < 0.02;
+
+            if (isCorrect) {
+                state.quiz.streak++;
+                state.quiz.score += 10;
+                document.getElementById('quiz-streak').innerText = `${state.quiz.streak}회`;
+                document.getElementById('quiz-score').innerText = `${state.quiz.score}점`;
+
+                feedbackBox.className = "p-4 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 text-sm space-y-2 block";
+                feedbackBox.innerHTML = `
+                    <div class="font-bold flex items-center gap-2 text-base">
+                        <i class="fa-solid fa-circle-check text-emerald-600 text-xl"></i> 정답입니다! 대단해요! 🎉
+                    </div>
+                    <p class="text-xs text-emerald-800 leading-relaxed">
+                        <strong>풀이 해설:</strong> ${getSolutionText(target)}
+                    </p>
+                    <button onclick="generateNewQuiz()" class="mt-2 px-4 py-1.5 bg-emerald-600 text-white rounded-lg text-xs font-bold hover:bg-emerald-700 transition">
+                        다음 문제 풀기
+                    </button>
+                `;
+            } else {
+                state.quiz.streak = 0;
+                document.getElementById('quiz-streak').innerText = `0회`;
+
+                feedbackBox.className = "p-4 rounded-xl border border-red-300 bg-red-50 text-red-900 text-sm space-y-2 block";
+                feedbackBox.innerHTML = `
+                    <div class="font-bold flex items-center gap-2 text-base">
+                        <i class="fa-solid fa-circle-xmark text-red-600 text-xl"></i> 아쉽게도 오답입니다.
+                    </div>
+                    <p class="text-xs text-red-800">
+                        입력한 값: <strong>${userInput}</strong> / 정답: <strong>${correctVal}</strong>
+                    </p>
+                    <p class="text-xs text-red-800 leading-relaxed">
+                        <strong>풀이 해설:</strong> ${getSolutionText(target)}
+                    </p>
+                `;
+            }
+        }
+
+        function getSolutionText(target) {
+            const { v, i, r } = state.quiz;
+            if (target === 'I') {
+                return `전류 I = V ÷ R 공식에 대입하면 ${v}V ÷ ${r}Ω = ${i}A 입니다.`;
+            } else if (target === 'V') {
+                return `전압 V = I × R 공식에 대입하면 ${i}A × ${r}Ω = ${v}V 입니다.`;
+            } else {
+                return `저항 R = V ÷ I 공식에 대입하면 ${v}V ÷ ${i}A = ${r}Ω 입니다.`;
+            }
+        }
+
+        // Record Current Lab State Data into Table
+        function recordCurrentData() {
+            if (!state.isSwitchOn) {
+                alert("스위치가 OFF 상태입니다! 스위치를 켜고 측정값을 기록해 주세요.");
+                return;
+            }
+
+            const voltage = parseFloat((state.batteryCount * 1.5).toFixed(2));
+            const resistance = state.resistance;
+            const current = parseFloat((voltage / resistance).toFixed(3));
+
+            state.history.push({
+                id: state.history.length + 1,
+                v: voltage,
+                r: resistance,
+                i: current
+            });
+
+            renderDataTable();
+            updateChartData();
+
+            // Flash toast alert or feedback
+            const btn = event.currentTarget;
+            const origText = btn.innerHTML;
+            btn.innerHTML = `<i class="fa-solid fa-check"></i> 기록 완료!`;
+            btn.classList.replace('bg-blue-600', 'bg-emerald-600');
+            setTimeout(() => {
+                btn.innerHTML = origText;
+                btn.classList.replace('bg-emerald-600', 'bg-blue-600');
+            }, 1000);
+        }
+
+        // Render Data Table
+        function renderDataTable() {
+            const tbody = document.getElementById('experiment-data-table-body');
+            document.getElementById('data-count').innerText = state.history.length;
+
+            if (state.history.length === 0) {
+                tbody.innerHTML = `
+                    <tr class="text-center text-slate-400 py-6">
+                        <td colspan="4" class="py-8 text-xs">
+                            기록된 데이터가 없습니다.<br>'가상 실험실'에서 측정값을 추가해 보세요!
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = '';
+            state.history.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 border-b border-slate-100";
+                tr.innerHTML = `
+                    <td class="px-3 py-2 font-bold text-slate-500 text-xs">${item.id}회</td>
+                    <td class="px-3 py-2 text-red-600 font-bold">${item.v} V</td>
+                    <td class="px-3 py-2 text-emerald-600 font-bold">${item.r} Ω</td>
+                    <td class="px-3 py-2 text-blue-600 font-extrabold">${item.i} A</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Clear Experiment Data
+        function clearExperimentData() {
+            state.history = [];
+            renderDataTable();
+            updateChartData();
+        }
+
+        // Initialize Chart.js
+        function initChart() {
+            const ctx = document.getElementById('viChart').getContext('2d');
+            viChartInstance = new Chart(ctx, {
+                type: 'scatter',
+                data: {
+                    datasets: [
+                        {
+                            label: '10 Ω 저항 데이터',
+                            data: [],
+                            backgroundColor: '#10B981',
+                            borderColor: '#10B981',
+                            showLine: true,
+                            borderWidth: 2,
+                            pointRadius: 6
+                        },
+                        {
+                            label: '20 Ω 저항 데이터',
+                            data: [],
+                            backgroundColor: '#3B82F6',
+                            borderColor: '#3B82F6',
+                            showLine: true,
+                            borderWidth: 2,
+                            pointRadius: 6
+                        },
+                        {
+                            label: '30 Ω 저항 데이터',
+                            data: [],
+                            backgroundColor: '#F59E0B',
+                            borderColor: '#F59E0B',
+                            showLine: true,
+                            borderWidth: 2,
+                            pointRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            type: 'linear',
+                            position: 'bottom',
+                            title: {
+                                display: true,
+                                text: '전압 V (볼트)',
+                                font: { weight: 'bold' }
+                            },
+                            min: 0,
+                            max: 7
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: '전류 I (암페어)',
+                                font: { weight: 'bold' }
+                            },
+                            min: 0,
+                            max: 0.7
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `전압: ${context.parsed.x}V, 전류: ${context.parsed.y}A`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Update Chart Data from History
+        function updateChartData() {
+            if (!viChartInstance) return;
+
+            const r10 = state.history.filter(h => h.r === 10).map(h => ({ x: h.v, y: h.i })).sort((a,b) => a.x - b.x);
+            const r20 = state.history.filter(h => h.r === 20).map(h => ({ x: h.v, y: h.i })).sort((a,b) => a.x - b.x);
+            const r30 = state.history.filter(h => h.r === 30).map(h => ({ x: h.v, y: h.i })).sort((a,b) => a.x - b.x);
+
+            viChartInstance.data.datasets[0].data = r10;
+            viChartInstance.data.datasets[1].data = r20;
+            viChartInstance.data.datasets[2].data = r30;
+
+            viChartInstance.update();
+        }
+    </script>
+</body>
+</html>
