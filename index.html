@@ -360,17 +360,17 @@
             <div class="bg-violet-50 border-l-4 border-violet-600 p-4 rounded-r-xl shadow-sm space-y-3">
                 <div>
                     <h2 class="font-bold text-violet-900 flex items-center gap-2 text-lg">
-                        직렬 연결 vs 병렬 연결 비교 실험
+                        전구 1개 vs 직렬 연결 vs 병렬 연결 비교 실험
                     </h2>
                     <p class="text-sm text-violet-800 mt-0.5" id="sp-guide">
-                        두 전구(저항)를 직렬 또는 병렬로 연결하고, 전류계와 전압계 값이 어떻게 달라지는지 비교해 보세요. 아래 안내 실험 버튼으로 시작해도 좋아요!
+                        <strong>똑같은 전구</strong>를 1개만 연결했을 때와, 2개를 직렬·병렬로 연결했을 때 전류·전압·밝기가 어떻게 달라지는지 비교해 보세요. 아래 안내 실험 버튼으로 시작해도 좋아요!
                     </p>
                 </div>
                 <div class="flex flex-wrap gap-2">
                     <button onclick="spPreset('A')" class="px-3 py-1.5 bg-white text-violet-700 border border-violet-300 rounded-lg text-xs font-semibold hover:bg-violet-100 transition shadow-sm">실험 A: 직렬과 전압 분배</button>
                     <button onclick="spPreset('B')" class="px-3 py-1.5 bg-white text-violet-700 border border-violet-300 rounded-lg text-xs font-semibold hover:bg-violet-100 transition shadow-sm">실험 B: 병렬과 전류 분배</button>
                     <button onclick="spPreset('C')" class="px-3 py-1.5 bg-white text-violet-700 border border-violet-300 rounded-lg text-xs font-semibold hover:bg-violet-100 transition shadow-sm">실험 C: 전구 하나 빼기</button>
-                    <button onclick="spPreset('D')" class="px-3 py-1.5 bg-white text-violet-700 border border-violet-300 rounded-lg text-xs font-semibold hover:bg-violet-100 transition shadow-sm">실험 D: 직렬 vs 병렬 밝기</button>
+                    <button onclick="spPreset('D')" class="px-3 py-1.5 bg-white text-violet-700 border border-violet-300 rounded-lg text-xs font-semibold hover:bg-violet-100 transition shadow-sm">실험 D: 1개 vs 직렬 vs 병렬</button>
                 </div>
             </div>
 
@@ -419,7 +419,10 @@
                         <!-- Mode -->
                         <div class="space-y-2">
                             <label class="text-sm font-bold text-slate-700">연결 방식</label>
-                            <div class="grid grid-cols-2 gap-2">
+                            <div class="grid grid-cols-3 gap-2">
+                                <button onclick="spSetMode('single')" id="sp-mode-single" class="sp-opt py-2.5 rounded-xl font-bold text-sm border-2 transition">
+                                    1개만 연결
+                                </button>
                                 <button onclick="spSetMode('series')" id="sp-mode-series" class="sp-opt py-2.5 rounded-xl font-bold text-sm border-2 transition">
                                     직렬 연결
                                 </button>
@@ -442,28 +445,18 @@
                             </div>
                         </div>
 
-                        <!-- R1 / R2 -->
-                        <div class="space-y-3 pt-2 border-t border-slate-100">
-                            <div>
-                                <label class="text-sm font-bold text-slate-700">전구 1의 저항 R₁</label>
-                                <div class="grid grid-cols-3 gap-2 mt-1.5">
-                                    <button onclick="spSetR(1,10)" id="sp-r1-10" class="sp-opt py-2 rounded-xl font-bold text-sm border-2 transition">10 Ω</button>
-                                    <button onclick="spSetR(1,20)" id="sp-r1-20" class="sp-opt py-2 rounded-xl font-bold text-sm border-2 transition">20 Ω</button>
-                                    <button onclick="spSetR(1,30)" id="sp-r1-30" class="sp-opt py-2 rounded-xl font-bold text-sm border-2 transition">30 Ω</button>
-                                </div>
-                            </div>
-                            <div>
-                                <label class="text-sm font-bold text-slate-700">전구 2의 저항 R₂</label>
-                                <div class="grid grid-cols-3 gap-2 mt-1.5">
-                                    <button onclick="spSetR(2,10)" id="sp-r2-10" class="sp-opt py-2 rounded-xl font-bold text-sm border-2 transition">10 Ω</button>
-                                    <button onclick="spSetR(2,20)" id="sp-r2-20" class="sp-opt py-2 rounded-xl font-bold text-sm border-2 transition">20 Ω</button>
-                                    <button onclick="spSetR(2,30)" id="sp-r2-30" class="sp-opt py-2 rounded-xl font-bold text-sm border-2 transition">30 Ω</button>
-                                </div>
+                        <!-- R (두 전구 모두 같음) -->
+                        <div class="space-y-2 pt-2 border-t border-slate-100">
+                            <label class="text-sm font-bold text-slate-700">전구 하나의 저항 R <span class="text-xs font-normal text-slate-500">(모든 전구가 똑같아요)</span></label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button onclick="spSetR(0,10)" id="sp-r-10" class="sp-opt py-2 rounded-xl font-bold text-sm border-2 transition">10 Ω</button>
+                                <button onclick="spSetR(0,20)" id="sp-r-20" class="sp-opt py-2 rounded-xl font-bold text-sm border-2 transition">20 Ω</button>
+                                <button onclick="spSetR(0,30)" id="sp-r-30" class="sp-opt py-2 rounded-xl font-bold text-sm border-2 transition">30 Ω</button>
                             </div>
                         </div>
 
                         <!-- Remove bulb -->
-                        <div class="space-y-2 pt-2 border-t border-slate-100">
+                        <div id="sp-rm-wrap" class="space-y-2 pt-2 border-t border-slate-100">
                             <label class="text-sm font-bold text-slate-700">전구 빼기 실험</label>
                             <div class="grid grid-cols-3 gap-2">
                                 <button onclick="spSetRemoved(0)" id="sp-rm-0" class="sp-opt py-2 rounded-xl font-bold text-xs border-2 transition">모두 연결</button>
@@ -542,15 +535,17 @@
             <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
-                        같은 조건이라면? 직렬 vs 병렬 한눈에 비교
+                        같은 전구라면? 1개 vs 직렬 vs 병렬 한눈에 비교
                     </h3>
                     <div class="flex items-center gap-4 text-xs text-slate-600">
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:#0EA5E9"></span>1개</span>
                         <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:#EA580C"></span>직렬</span>
                         <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:#7C3AED"></span>병렬</span>
                     </div>
                 </div>
-                <p class="text-xs text-slate-500" id="sp-compare-cond">전압과 두 저항을 똑같이 두고, 연결 방식만 바꿨을 때의 값입니다. (전구는 모두 연결, 스위치 ON 기준)</p>
-                <div id="sp-compare-body" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4"></div>
+                <p class="text-xs text-slate-500" id="sp-compare-cond"></p>
+                <div id="sp-compare-pics" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+                <div id="sp-compare-body" class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-4"></div>
                 <div id="sp-compare-summary" class="bg-violet-50 border border-violet-200 rounded-xl p-3 text-sm text-violet-900 leading-relaxed"></div>
             </div>
 
@@ -590,9 +585,9 @@
                         <ul class="mt-2 text-xs text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
                             <li><strong>전류:</strong> 어느 곳이든 같다 → I = I₁ = I₂</li>
                             <li><strong>전압:</strong> 각 저항에 나뉘어 걸린다 → V = V₁ + V₂</li>
-                            <li>저항이 클수록 전압이 더 많이 걸린다 → V₁ : V₂ = R₁ : R₂</li>
-                            <li><strong>합성 저항:</strong> R = R₁ + R₂ (저항을 연결할수록 커진다)</li>
-                            <li>저항이 <strong>큰</strong> 전구가 더 밝다</li>
+                            <li>같은 전구 2개면 전압이 <strong>반씩</strong> 걸린다</li>
+                            <li><strong>합성 저항:</strong> R = R₁ + R₂ → 같은 전구 2개면 1개일 때의 <strong>2배</strong></li>
+                            <li>1개일 때보다 전체 전류가 <strong>절반</strong>으로 줄고, 전구가 <strong>어두워진다</strong></li>
                             <li>전구 하나를 빼면 회로가 끊겨 <strong>모두 꺼진다</strong></li>
                         </ul>
                     </details>
@@ -601,9 +596,9 @@
                         <ul class="mt-2 text-xs text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
                             <li><strong>전압:</strong> 각 저항에 걸리는 전압이 전원 전압과 같다 → V = V₁ = V₂</li>
                             <li><strong>전류:</strong> 갈림길에서 나뉘어 흐른다 → I = I₁ + I₂</li>
-                            <li>저항이 작을수록 전류가 더 많이 흐른다 → I₁ : I₂ = R₂ : R₁</li>
-                            <li><strong>합성 저항:</strong> 1/R = 1/R₁ + 1/R₂ (어느 저항보다도 작아진다)</li>
-                            <li>저항이 <strong>작은</strong> 전구가 더 밝다</li>
+                            <li>같은 전구 2개면 전류가 <strong>반씩</strong> 나뉘어 흐른다</li>
+                            <li><strong>합성 저항:</strong> 1/R = 1/R₁ + 1/R₂ → 같은 전구 2개면 1개일 때의 <strong>절반</strong></li>
+                            <li>전구 하나의 밝기는 <strong>1개일 때와 같고</strong>, 전체 전류는 <strong>2배</strong>가 된다</li>
                             <li>전구 하나를 빼도 다른 전구는 <strong>계속 켜져 있다</strong></li>
                         </ul>
                     </details>
@@ -793,321 +788,271 @@
         </section>
 
         <!-- TAB: 전류의 자기 작용 -->
-        <section id="sec-mag" class="hidden space-y-6">
+        <section id="sec-mag" class="hidden space-y-6 mg2">
+            <style>
+                .mg2 { font-family: inherit; }
+                .mg2-top { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:12px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+                .mg2-top h2 { font-weight:800; font-size:18px; color:#0c4a6e; margin-right:8px; }
+                .mg2-nav { padding:7px 14px; border-radius:999px; border:2px solid #e2e8f0; background:#fff; font-size:13px; font-weight:700; color:#475569; cursor:pointer; }
+                .mg2-nav.on { background:#0369a1; border-color:#0369a1; color:#fff; }
+                .mg2-stage { background:#0f172a; border-radius:18px; padding:10px; box-shadow:0 10px 25px rgba(15,23,42,.18); }
+                .mg2-stage svg { width:100%; height:auto; display:block; user-select:none; touch-action:none; }
+                .mg2-card { background:#fff; border:1px solid #e2e8f0; border-radius:18px; padding:18px; }
+                .mg2-h { font-weight:800; font-size:18px; color:#1e293b; }
+                .mg2-lead { font-size:14px; color:#64748b; margin-top:4px; line-height:1.55; }
+                .mg2-group { margin-top:14px; }
+                .mg2-label { font-size:12px; font-weight:800; color:#94a3b8; margin-bottom:6px; letter-spacing:.02em; }
+                .mg2-row { display:flex; flex-wrap:wrap; gap:6px; }
+                .mg2-btn { padding:8px 12px; border-radius:12px; border:2px solid #e2e8f0; background:#fff; font-size:13px; font-weight:700; color:#475569; cursor:pointer; transition:all .15s; }
+                .mg2-btn:hover { background:#f8fafc; }
+                .mg2-btn.on { background:#e0f2fe; border-color:#0ea5e9; color:#075985; }
+                .mg2-btn.pick { background:#fef3c7; border-color:#f59e0b; color:#78350f; }
+                .mg2-btn.go { background:#10b981; border-color:#10b981; color:#fff; }
+                .mg2-btn.off { background:#f1f5f9; border-color:#cbd5e1; color:#475569; }
+                .mg2-btn.big { padding:10px 16px; font-size:14px; }
+                .mg2-say { margin-top:16px; background:#f0f9ff; border:1px solid #bae6fd; border-radius:14px; padding:14px; font-size:15px; color:#0c4a6e; line-height:1.65; min-height:78px; }
+                .mg2-say b { color:#0369a1; }
+                .mg2-more { margin-top:14px; border:1px dashed #cbd5e1; border-radius:14px; padding:10px 14px; background:#f8fafc; }
+                .mg2-more summary { cursor:pointer; font-size:13px; font-weight:800; color:#475569; }
+                .mg2-more p, .mg2-more li { font-size:14px; color:#334155; line-height:1.6; }
+                .mg2-chk { display:inline-flex; align-items:center; gap:6px; padding:7px 11px; border-radius:12px; border:2px solid #e2e8f0; font-size:13px; font-weight:700; color:#475569; cursor:pointer; background:#fff; }
+                .mg2-chk input { width:16px; height:16px; cursor:pointer; }
+                .mg2-chk.b { border-color:#7dd3fc; } .mg2-chk.i { border-color:#fcd34d; } .mg2-chk.f { border-color:#6ee7b7; }
+                .mg2-hint { font-size:12px; color:#94a3b8; text-align:center; margin-top:6px; }
+            </style>
 
-            <div class="bg-sky-50 border-l-4 border-sky-600 p-4 rounded-r-xl shadow-sm space-y-3">
-                <div>
-                    <h2 class="font-bold text-sky-900 text-lg">🧲 전류의 자기 작용</h2>
-                    <p class="text-sm text-sky-800 mt-0.5">이 탭의 질문: <strong>「전동기를 더 빨리 회전하게 하려면 어떻게 해야 할까?」</strong> 활동을 차례로 하며 단서를 모아 보세요.</p>
-                </div>
-                <div class="flex flex-wrap gap-2">
-                    <button onclick="mgGo('intro')" id="mg-nav-intro" class="mg-nav px-3 py-1.5 rounded-lg text-xs font-bold border-2 transition">도입: 자기장이란?</button>
-                    <button onclick="mgGo('wire')" id="mg-nav-wire" class="mg-nav px-3 py-1.5 rounded-lg text-xs font-bold border-2 transition">(선택) 직선 도선</button>
-                    <button onclick="mgGo('coil')" id="mg-nav-coil" class="mg-nav px-3 py-1.5 rounded-lg text-xs font-bold border-2 transition">① 코일의 자기장</button>
-                    <button onclick="mgGo('swing')" id="mg-nav-swing" class="mg-nav px-3 py-1.5 rounded-lg text-xs font-bold border-2 transition">② 코일이 받는 힘</button>
-                    <button onclick="mgGo('motor')" id="mg-nav-motor" class="mg-nav px-3 py-1.5 rounded-lg text-xs font-bold border-2 transition">③ 전동기</button>
-                    <button onclick="mgGo('use')" id="mg-nav-use" class="mg-nav px-3 py-1.5 rounded-lg text-xs font-bold border-2 transition">④ 생활 속 활용</button>
-                    <button onclick="mgGo('sum')" id="mg-nav-sum" class="mg-nav px-3 py-1.5 rounded-lg text-xs font-bold border-2 transition">5분 정리</button>
-                </div>
+            <div class="mg2-top">
+                <h2>🧲 전류의 자기 작용</h2>
+                <button onclick="mgGo('intro')" id="mg-nav-intro" class="mg2-nav">자기장이란?</button>
+                <button onclick="mgGo('coil')" id="mg-nav-coil" class="mg2-nav">① 코일의 자기장</button>
+                <button onclick="mgGo('swing')" id="mg-nav-swing" class="mg2-nav">② 코일이 받는 힘</button>
+                <button onclick="mgGo('motor')" id="mg-nav-motor" class="mg2-nav">③ 전동기</button>
+                <button onclick="mgGo('use')" id="mg-nav-use" class="mg2-nav">④ 생활 속 활용</button>
+                <button onclick="mgGo('sum')" id="mg-nav-sum" class="mg2-nav">정리</button>
             </div>
 
-            <!-- ===== 도입 ===== -->
+            <!-- ===== 자기장이란? ===== -->
             <div id="mg-p-intro" class="mg-panel grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-7 bg-slate-900 rounded-2xl p-4 shadow-xl">
-                    <svg id="mg-svg-intro" viewBox="0 0 640 440" class="w-full h-auto select-none"></svg>
-                    <p class="text-[11px] text-slate-400 text-center mt-1">노란 테두리 나침반은 끌어서 옮길 수 있어요.</p>
+                <div class="lg:col-span-8 mg2-stage">
+                    <svg id="mg-svg-intro" viewBox="0 0 640 440"></svg>
+                    <p class="mg2-hint">노란 테두리 나침반을 끌어서 옮겨 보세요.</p>
                 </div>
-                <div class="lg:col-span-5 space-y-4">
-                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
-                        <h3 class="font-bold text-slate-800">막대자석 주위의 자기장</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">자석과 자석, 자석과 철 사이에 작용하는 힘을 <strong>자기력</strong>, 자기력이 작용하는 공간을 <strong>자기장</strong>이라고 해요. 자기장의 방향은 <strong>나침반 바늘의 N극이 가리키는 방향</strong>이에요.</p>
-                        <div class="grid grid-cols-3 gap-2">
-                            <button onclick="mgIntroToggle('lines')" id="mg-in-lines" class="mg-tg py-2 rounded-xl text-xs font-bold border-2">자기장 선</button>
-                            <button onclick="mgIntroToggle('iron')" id="mg-in-iron" class="mg-tg py-2 rounded-xl text-xs font-bold border-2">철가루</button>
-                            <button onclick="mgIntroToggle('flip')" class="py-2 rounded-xl text-xs font-bold border-2 bg-white border-slate-200 text-slate-600 hover:bg-slate-50">자석 뒤집기</button>
+                <div class="lg:col-span-4 mg2-card">
+                    <div class="mg2-h">자석 주위의 자기장</div>
+                    <p class="mg2-lead">나침반 바늘의 <b style="color:#dc2626">빨간 쪽(N극)</b>이 가리키는 쪽이 자기장의 방향이에요.</p>
+                    <div class="mg2-group">
+                        <div class="mg2-label">보기</div>
+                        <div class="mg2-row">
+                            <button onclick="mgIntroToggle('lines')" id="mg-in-lines" class="mg2-btn">〰 자기장 선</button>
+                            <button onclick="mgIntroToggle('iron')" id="mg-in-iron" class="mg2-btn">✨ 철가루</button>
+                            <button onclick="mgIntroToggle('flip')" class="mg2-btn">🔄 자석 뒤집기</button>
                         </div>
                     </div>
-                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-2">
-                        <h4 class="font-bold text-sm text-slate-700">확인해 보기</h4>
-                        <p class="text-sm text-slate-700">자석 바깥에서 자기장 선은 어느 극에서 나와서 어느 극으로 들어가나요?</p>
-                        <div class="flex flex-wrap gap-2" id="mg-q-intro"></div>
-                        <p id="mg-q-intro-fb" class="text-xs min-h-[16px]"></p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ===== 직선 도선 (선택) ===== -->
-            <div id="mg-p-wire" class="mg-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-7 bg-slate-900 rounded-2xl p-4 shadow-xl">
-                    <svg id="mg-svg-wire" viewBox="0 0 640 440" class="w-full h-auto select-none"></svg>
-                    <p class="text-[11px] text-slate-400 text-center mt-1">위에서 내려다본 모습 · ⊙ 전류가 화면에서 나오는 방향, ⊗ 화면으로 들어가는 방향 · 나침반은 지구 자기장 때문에 처음에 위쪽(북쪽)을 가리켜요.</p>
-                </div>
-                <div class="lg:col-span-5 space-y-4">
-                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
-                        <div class="flex items-center justify-between">
-                            <h3 class="font-bold text-slate-800">직선 도선 주위의 자기장</h3>
-                            <span class="text-[11px] font-bold bg-slate-100 text-slate-500 px-2 py-0.5 rounded">선택 · 교과서 본문 밖</span>
-                        </div>
-                        <p class="text-sm text-slate-600 leading-relaxed">전류가 흐르는 직선 도선 주위에는 도선을 중심으로 <strong>동심원 모양</strong>의 자기장이 생겨요. 오른손 엄지를 전류 방향으로 향하게 하고 도선을 감아쥐면 <strong>네 손가락이 감는 방향</strong>이 자기장의 방향이에요.</p>
-                        <div class="grid grid-cols-2 gap-2">
-                            <button onclick="mgWireSet('on')" id="mg-w-on" class="py-2 rounded-xl text-xs font-bold border-2">스위치</button>
-                            <button onclick="mgWireSet('dir')" class="py-2 rounded-xl text-xs font-bold border-2 bg-white border-slate-200 text-slate-600 hover:bg-slate-50">전류 방향 바꾸기</button>
-                        </div>
-                        <div>
-                            <label class="text-xs font-bold text-slate-600">전류 세기</label>
-                            <div class="grid grid-cols-3 gap-2 mt-1">
-                                <button onclick="mgWireSet('l1')" id="mg-w-l1" class="py-1.5 rounded-lg text-xs font-bold border-2">약하게</button>
-                                <button onclick="mgWireSet('l2')" id="mg-w-l2" class="py-1.5 rounded-lg text-xs font-bold border-2">보통</button>
-                                <button onclick="mgWireSet('l3')" id="mg-w-l3" class="py-1.5 rounded-lg text-xs font-bold border-2">세게</button>
-                            </div>
-                        </div>
-                        <div id="mg-w-obs" class="text-sm bg-sky-50 border border-sky-200 rounded-xl p-3 text-sky-900 leading-relaxed"></div>
-                    </div>
-                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 text-xs text-slate-600 leading-relaxed">
-                        <strong>코일과의 연결:</strong> 코일은 도선을 여러 번 감은 것이에요. 감긴 도선 하나하나가 만드는 자기장이 코일 안쪽에서 같은 방향으로 모여, 코일 전체가 막대자석처럼 돼요. → 활동 ①에서 확인해 보세요.
-                    </div>
+                    <div id="mg-in-say" class="mg2-say"></div>
+                    <details class="mg2-more">
+                        <summary>확인해 보기</summary>
+                        <p class="mt-2">자석 바깥에서 자기장 선은 어느 극에서 나와 어느 극으로 들어갈까요?</p>
+                        <div class="mg2-row mt-2" id="mg-q-intro"></div>
+                        <p id="mg-q-intro-fb" class="text-xs min-h-[16px] mt-1"></p>
+                    </details>
                 </div>
             </div>
 
             <!-- ===== ① 코일의 자기장 ===== -->
-            <div id="mg-p-coil" class="mg-panel hidden space-y-6">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <div class="lg:col-span-7 bg-slate-900 rounded-2xl p-4 shadow-xl">
-                        <svg id="mg-svg-coil" viewBox="0 0 640 440" class="w-full h-auto select-none"></svg>
-                        <p class="text-[11px] text-slate-400 text-center mt-1">구리색 굵은 선 = 코일의 앞쪽 도선 (작은 화살표 = 전류 방향) · 노란 테두리 나침반은 끌어서 옮길 수 있어요.</p>
-                    </div>
-                    <div class="lg:col-span-5 space-y-4">
-                        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
-                            <h3 class="font-bold text-slate-800">전류가 흐르는 코일 주위의 자기장 <span class="text-xs text-slate-400 font-normal">252–254쪽</span></h3>
-                            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 space-y-2">
-                                <p class="text-xs font-bold text-amber-900">① 예상하기: 스위치를 켜면 코일의 어느 쪽이 N극이 될까요?</p>
-                                <div class="grid grid-cols-2 gap-2">
-                                    <button onclick="mgCoilSet('pL')" id="mg-c-pL" class="py-1.5 rounded-lg text-xs font-bold border-2">왼쪽 끝이 N극</button>
-                                    <button onclick="mgCoilSet('pR')" id="mg-c-pR" class="py-1.5 rounded-lg text-xs font-bold border-2">오른쪽 끝이 N극</button>
-                                </div>
-                                <p id="mg-c-pfb" class="text-xs min-h-[16px]"></p>
-                            </div>
-                            <div class="grid grid-cols-2 gap-2">
-                                <button onclick="mgCoilSet('on')" id="mg-c-on" class="py-2 rounded-xl text-xs font-bold border-2">스위치</button>
-                                <button onclick="mgCoilSet('dir')" class="py-2 rounded-xl text-xs font-bold border-2 bg-white border-slate-200 text-slate-600 hover:bg-slate-50">전류 방향 바꾸기 (전원 극 바꾸기)</button>
-                            </div>
-                            <div>
-                                <label class="text-xs font-bold text-slate-600">전류 세기</label>
-                                <div class="grid grid-cols-3 gap-2 mt-1">
-                                    <button onclick="mgCoilSet('l1')" id="mg-c-l1" class="py-1.5 rounded-lg text-xs font-bold border-2">약하게</button>
-                                    <button onclick="mgCoilSet('l2')" id="mg-c-l2" class="py-1.5 rounded-lg text-xs font-bold border-2">보통</button>
-                                    <button onclick="mgCoilSet('l3')" id="mg-c-l3" class="py-1.5 rounded-lg text-xs font-bold border-2">세게</button>
-                                </div>
-                            </div>
-                            <div class="grid grid-cols-2 gap-2">
-                                <button onclick="mgCoilSet('hand')" id="mg-c-hand" class="py-2 rounded-xl text-xs font-bold border-2">✋ 오른손 도우미</button>
-                                <button onclick="mgCoilSet('lines')" id="mg-c-lines" class="py-2 rounded-xl text-xs font-bold border-2">자기장 선</button>
-                            </div>
-                            <div class="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3">
-                                <div class="text-xs font-bold text-slate-600 shrink-0">자기 센서<br><span class="font-normal text-slate-400">(코일 안쪽)</span></div>
-                                <div class="flex-grow h-3 bg-slate-200 rounded-r"><div id="mg-c-sensor-bar" class="h-3 rounded-r bg-sky-600 transition-all duration-500" style="width:0%"></div></div>
-                                <div id="mg-c-sensor" class="text-sm font-extrabold text-slate-800 w-24 text-right shrink-0">0</div>
-                            </div>
-                            <div id="mg-c-obs" class="text-sm bg-sky-50 border border-sky-200 rounded-xl p-3 text-sky-900 leading-relaxed"></div>
-                        </div>
-                    </div>
+            <div id="mg-p-coil" class="mg-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-8 mg2-stage">
+                    <svg id="mg-svg-coil" viewBox="0 0 640 440"></svg>
+                    <p class="mg2-hint">작은 노란 화살표 = 전류 방향 · 노란 테두리 나침반은 끌어서 옮길 수 있어요.</p>
                 </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <div class="lg:col-span-5 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
-                        <h4 class="font-bold text-sm text-slate-700">개념 확인</h4>
-                        <p class="text-sm text-slate-700">코일에 흐르는 전류의 세기가 세지면 코일 주위의 자기장 세기가 ( ? )한다.</p>
-                        <div class="flex gap-2" id="mg-q-coil"></div>
-                        <p id="mg-q-coil-fb" class="text-xs min-h-[16px]"></p>
-                        <div class="border-t pt-3 text-xs text-slate-600 leading-relaxed">
-                            <strong>생활 속 전자석:</strong> 전자석은 전류의 방향과 세기로 자기장의 방향과 세기를 조절할 수 있어요. 그래서 고철을 들어 옮기는 <strong>전자석 기중기</strong>, 선로 위에 떠서 달리는 <strong>자기 부상 열차</strong>에 쓰여요.
+                <div class="lg:col-span-4 mg2-card">
+                    <div class="mg2-h">전류가 흐르는 코일 주위의 자기장</div>
+                    <p class="mg2-lead">스위치를 켜면 코일이 어떻게 변할까요?</p>
+                    <div class="mg2-group">
+                        <div class="mg2-label">먼저 예상하기: N극은 어느 쪽?</div>
+                        <div class="mg2-row">
+                            <button onclick="mgCoilSet('pL')" id="mg-c-pL" class="mg2-btn">⬅ 왼쪽 끝</button>
+                            <button onclick="mgCoilSet('pR')" id="mg-c-pR" class="mg2-btn">오른쪽 끝 ➡</button>
                         </div>
                     </div>
-                    <div class="lg:col-span-7 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
-                        <h4 class="font-bold text-sm text-slate-700">사고력: 두 코일이 서로 끌어당기게 하려면?</h4>
-                        <p class="text-sm text-slate-700">코일 (가)에는 화살표 방향으로 전류가 흘러요. 두 코일 사이에 <strong>끌어당기는 힘</strong>이 작용하려면 코일 (나)에 전류를 어느 방향으로 흘려야 할까요?</p>
-                        <div class="bg-slate-900 rounded-xl p-2"><svg id="mg-svg-two" viewBox="0 0 640 220" class="w-full h-auto"></svg></div>
-                        <div class="flex flex-wrap gap-2">
-                            <button onclick="mgTwoSet(1)" id="mg-two-1" class="px-3 py-1.5 rounded-lg text-xs font-bold border-2">(나)의 앞쪽 전류 ↓ 아래로</button>
-                            <button onclick="mgTwoSet(-1)" id="mg-two-m1" class="px-3 py-1.5 rounded-lg text-xs font-bold border-2">(나)의 앞쪽 전류 ↑ 위로</button>
-                            <button onclick="mgTwoCheck()" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white hover:bg-sky-700">전류 흘려서 확인</button>
+                    <div class="mg2-group">
+                        <div class="mg2-label">조작</div>
+                        <div class="mg2-row">
+                            <button onclick="mgCoilSet('on')" id="mg-c-on" class="mg2-btn big">스위치</button>
+                            <button onclick="mgCoilSet('dir')" class="mg2-btn big">🔄 전지 뒤집기</button>
                         </div>
-                        <p id="mg-two-fb" class="text-sm min-h-[20px]"></p>
                     </div>
+                    <div class="mg2-group">
+                        <div class="mg2-label">전류 세기</div>
+                        <div class="mg2-row">
+                            <button onclick="mgCoilSet('l1')" id="mg-c-l1" class="mg2-btn">🔋 약하게</button>
+                            <button onclick="mgCoilSet('l2')" id="mg-c-l2" class="mg2-btn">🔋🔋 보통</button>
+                            <button onclick="mgCoilSet('l3')" id="mg-c-l3" class="mg2-btn">🔋🔋🔋 세게</button>
+                        </div>
+                    </div>
+                    <div class="mg2-group">
+                        <div class="mg2-label">보기</div>
+                        <div class="mg2-row">
+                            <button onclick="mgCoilSet('lines')" id="mg-c-lines" class="mg2-btn">〰 자기장 선</button>
+                            <button onclick="mgCoilSet('hand')" id="mg-c-hand" class="mg2-btn">✋ 오른손</button>
+                        </div>
+                    </div>
+                    <div id="mg-c-obs" class="mg2-say"></div>
+                    <details class="mg2-more">
+                        <summary>도전: 두 코일이 서로 끌어당기려면?</summary>
+                        <p class="mt-2">코일 (가)에는 화살표 방향으로 전류가 흘러요. 코일 (나)에는 어느 쪽으로 흘려야 할까요?</p>
+                        <div class="mg2-stage mt-2" style="padding:6px"><svg id="mg-svg-two" viewBox="0 0 640 220"></svg></div>
+                        <div class="mg2-row mt-2">
+                            <button onclick="mgTwoSet(1)" id="mg-two-1" class="mg2-btn">(나) 앞쪽 ↓</button>
+                            <button onclick="mgTwoSet(-1)" id="mg-two-m1" class="mg2-btn">(나) 앞쪽 ↑</button>
+                            <button onclick="mgTwoCheck()" class="mg2-btn go">확인</button>
+                        </div>
+                        <p id="mg-two-fb" class="text-sm min-h-[20px] mt-1"></p>
+                    </details>
                 </div>
             </div>
 
             <!-- ===== ② 코일이 받는 힘 ===== -->
-            <div id="mg-p-swing" class="mg-panel hidden space-y-6">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <div class="lg:col-span-7 bg-slate-900 rounded-2xl p-4 shadow-xl">
-                        <svg id="mg-svg-swing" viewBox="0 0 640 440" class="w-full h-auto select-none"></svg>
-                    </div>
-                    <div class="lg:col-span-5 space-y-4">
-                        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
-                            <h3 class="font-bold text-slate-800">그네형 코일 실험 <span class="text-xs text-slate-400 font-normal">256–257쪽</span></h3>
-                            <p class="text-xs text-slate-500">교과서 탐구의 과정 번호와 같아요. 차례대로 눌러 보세요.</p>
-                            <div class="grid grid-cols-1 gap-2">
-                                <button onclick="mgSwingSet('on')" id="mg-s-on" class="py-2 rounded-xl text-sm font-bold border-2">과정 2: 스위치 누르기</button>
-                                <button onclick="mgSwingSet('face')" class="py-2 rounded-xl text-sm font-bold border-2 bg-white border-slate-200 text-slate-700 hover:bg-slate-50">과정 3: 자석 뒤집어 붙이기</button>
-                                <button onclick="mgSwingSet('dir')" class="py-2 rounded-xl text-sm font-bold border-2 bg-white border-slate-200 text-slate-700 hover:bg-slate-50">과정 4: 전류 방향 바꾸기</button>
-                                <button onclick="mgSwingSet('level')" id="mg-s-level" class="py-2 rounded-xl text-sm font-bold border-2 bg-white border-slate-200 text-slate-700 hover:bg-slate-50">과정 5: 전류 세게 하기</button>
-                            </div>
-                            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 space-y-2">
-                                <p class="text-xs font-bold text-amber-900">예상하기: 지금 상태에서 자석과 전류의 방향을 <u>둘 다</u> 바꾸면 코일은 어떻게 움직일까요?</p>
-                                <div class="flex flex-wrap gap-2" id="mg-q-swing"></div>
-                                <p id="mg-q-swing-fb" class="text-xs min-h-[16px]"></p>
-                            </div>
-                            <div id="mg-s-obs" class="text-sm bg-sky-50 border border-sky-200 rounded-xl p-3 text-sky-900 leading-relaxed"></div>
-                        </div>
-                    </div>
+            <div id="mg-p-swing" class="mg-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-8 mg2-stage">
+                    <svg id="mg-svg-swing" viewBox="0 0 640 440"></svg>
                 </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <div class="lg:col-span-7 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
-                        <div class="flex justify-between items-center">
-                            <h4 class="font-bold text-sm text-slate-700">자동 관찰 기록표</h4>
-                            <button onclick="mgSwingClear()" class="px-3 py-1 bg-slate-100 border border-slate-300 rounded-lg text-xs font-semibold text-slate-600">초기화</button>
+                <div class="lg:col-span-4 mg2-card">
+                    <div class="mg2-h">그네형 코일 실험</div>
+                    <p class="mg2-lead">자석 옆에 매단 코일에 전류를 흘려 보세요.</p>
+                    <div class="mg2-group">
+                        <div class="mg2-label">조작</div>
+                        <div class="mg2-row">
+                            <button onclick="mgSwingSet('on')" id="mg-s-on" class="mg2-btn big">스위치</button>
+                            <button onclick="mgSwingSet('face')" class="mg2-btn big">🔄 자석 뒤집기</button>
+                            <button onclick="mgSwingSet('dir')" class="mg2-btn big">🔄 전지 뒤집기</button>
                         </div>
-                        <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-[260px]">
-                            <table class="w-full text-xs text-center whitespace-nowrap">
-                                <thead class="bg-slate-100 text-slate-700 font-bold border-b"><tr><th class="px-2 py-2">회차</th><th class="px-2 py-2">과정</th><th class="px-2 py-2">자석의 코일 쪽 면</th><th class="px-2 py-2">코일의 자석 쪽 극</th><th class="px-2 py-2">전류 세기</th><th class="px-2 py-2">코일의 움직임</th></tr></thead>
-                                <tbody id="mg-s-table" class="divide-y divide-slate-100 font-medium"></tbody>
-                            </table>
-                        </div>
-                        <details class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-                            <summary class="cursor-pointer text-sm font-bold text-slate-700">정리해 볼까: 기록표를 보고 먼저 써 본 뒤 펼쳐 보세요</summary>
-                            <ul class="mt-2 text-sm text-slate-700 space-y-1 list-disc pl-5 leading-relaxed">
-                                <li>자석과 코일의 <strong>같은 극</strong>끼리 마주 보면 밀어 내고, <strong>다른 극</strong>끼리 마주 보면 끌어당긴다.</li>
-                                <li>자기장의 방향(자석)이나 코일에 흐르는 전류의 방향을 바꾸면 코일이 받는 힘의 방향이 <strong>반대로</strong> 바뀐다.</li>
-                                <li>코일에 흐르는 전류가 <strong>셀수록</strong> 코일이 받는 힘이 커져 코일이 더 크게 움직인다.</li>
-                            </ul>
-                        </details>
                     </div>
-                    <div class="lg:col-span-5 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
-                        <h4 class="font-bold text-sm text-slate-700">더 해 보기: 말굽자석 사이의 알루미늄 포일</h4>
-                        <div class="bg-slate-900 rounded-xl p-2"><svg id="mg-svg-foil" viewBox="0 0 320 200" class="w-full h-auto"></svg></div>
-                        <div class="grid grid-cols-2 gap-2">
-                            <button onclick="mgFoilSet('on')" id="mg-f-on" class="py-1.5 rounded-lg text-xs font-bold border-2">전류 흘리기</button>
-                            <button onclick="mgFoilSet('dir')" class="py-1.5 rounded-lg text-xs font-bold border-2 bg-white border-slate-200 text-slate-600">전류 방향 바꾸기</button>
+                    <div class="mg2-group">
+                        <div class="mg2-label">전류 세기</div>
+                        <div class="mg2-row">
+                            <button onclick="mgSwingSet('l1')" id="mg-s-l1" class="mg2-btn">🔋 약하게</button>
+                            <button onclick="mgSwingSet('l2')" id="mg-s-l2" class="mg2-btn">🔋🔋 보통</button>
+                            <button onclick="mgSwingSet('l3')" id="mg-s-l3" class="mg2-btn">🔋🔋🔋 세게</button>
                         </div>
-                        <p class="text-xs text-slate-600 leading-relaxed">직선 도선(포일)도 자기장 안에서 전류가 흐르면 힘을 받아요. <strong>전류의 방향이 바뀌면 포일이 휘는 방향도 반대로</strong> 바뀌어요.</p>
-                        <details class="text-xs text-slate-600">
-                            <summary class="cursor-pointer font-bold text-slate-500">더 알아보기 (심화): 힘의 방향 찾기</summary>
-                            <p class="mt-1 leading-relaxed">오른손 네 손가락을 자기장의 방향으로 펴고 엄지손가락이 전류의 방향을 가리키게 하면, 손바닥이 향하는 방향이 도선이 받는 힘의 방향이에요. 자기장과 도선이 수직일 때 힘이 가장 크고, 나란하면 힘을 받지 않아요.</p>
-                        </details>
                     </div>
+                    <div id="mg-s-obs" class="mg2-say"></div>
+                    <details class="mg2-more">
+                        <summary>예상해 보기: 자석과 전지를 둘 다 뒤집으면?</summary>
+                        <div class="mg2-row mt-2" id="mg-q-swing"></div>
+                        <p id="mg-q-swing-fb" class="text-xs min-h-[16px] mt-1"></p>
+                    </details>
                 </div>
             </div>
 
             <!-- ===== ③ 전동기 ===== -->
-            <div id="mg-p-motor" class="mg-panel hidden space-y-6">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <div class="lg:col-span-7 bg-slate-900 rounded-2xl p-4 shadow-xl">
-                        <svg id="mg-svg-motor" viewBox="0 0 640 440" class="w-full h-auto select-none"></svg>
-                    </div>
-                    <div class="lg:col-span-5 space-y-4">
-                        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
-                            <h3 class="font-bold text-slate-800">전동기의 원리 <span class="text-xs text-slate-400 font-normal">258–259쪽</span></h3>
-                            <div class="grid grid-cols-2 gap-2">
-                                <button onclick="mgMotorSet('on')" id="mg-m-on" class="py-2 rounded-xl text-xs font-bold border-2">전원</button>
-                                <button onclick="mgMotorSet('slow')" id="mg-m-slow" class="py-2 rounded-xl text-xs font-bold border-2">🐢 느린 동작</button>
-                            </div>
-                            <div>
-                                <label class="text-xs font-bold text-slate-600">코일에 흐르는 전류 세기</label>
-                                <div class="grid grid-cols-3 gap-2 mt-1">
-                                    <button onclick="mgMotorSet('i1')" id="mg-m-i1" class="py-1.5 rounded-lg text-xs font-bold border-2">약하게</button>
-                                    <button onclick="mgMotorSet('i2')" id="mg-m-i2" class="py-1.5 rounded-lg text-xs font-bold border-2">보통</button>
-                                    <button onclick="mgMotorSet('i3')" id="mg-m-i3" class="py-1.5 rounded-lg text-xs font-bold border-2">세게</button>
-                                </div>
-                            </div>
-                            <div>
-                                <label class="text-xs font-bold text-slate-600">자석의 세기</label>
-                                <div class="grid grid-cols-2 gap-2 mt-1">
-                                    <button onclick="mgMotorSet('b1')" id="mg-m-b1" class="py-1.5 rounded-lg text-xs font-bold border-2">보통 자석</button>
-                                    <button onclick="mgMotorSet('b2')" id="mg-m-b2" class="py-1.5 rounded-lg text-xs font-bold border-2">센 자석</button>
-                                </div>
-                            </div>
-                            <button onclick="mgMotorSet('comm')" id="mg-m-comm" class="w-full py-2 rounded-xl text-xs font-bold border-2">전류 방향 바꾸기 장치 (정류자): 켜짐</button>
-                            <div class="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3">
-                                <div class="text-xs font-bold text-slate-600 shrink-0">회전 빠르기</div>
-                                <div class="flex-grow h-3 bg-slate-200 rounded-r"><div id="mg-m-speed-bar" class="h-3 rounded-r bg-sky-600" style="width:0%"></div></div>
-                                <div id="mg-m-speed" class="text-sm font-extrabold text-slate-800 w-16 text-right shrink-0">0%</div>
-                            </div>
-                            <div id="mg-m-obs" class="text-sm bg-sky-50 border border-sky-200 rounded-xl p-3 text-sky-900 leading-relaxed min-h-[64px]"></div>
-                        </div>
-                    </div>
+            <div id="mg-p-motor" class="mg-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-8 mg2-stage">
+                    <svg id="mg-svg-motor" viewBox="0 0 640 440"></svg>
+                    <p class="mg2-hint">「멈춰서 보기」를 누르면 코일을 끌어서 돌려 볼 수 있어요.</p>
                 </div>
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <div class="lg:col-span-7 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
-                        <h4 class="font-bold text-sm text-slate-700">순서 맞추기: 전동기는 어떤 순서로 계속 돌까요? (순서대로 눌러 보세요)</h4>
-                        <div id="mg-order-btns" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-                        <div id="mg-order-pick" class="text-sm text-slate-700 min-h-[20px]"></div>
-                        <div class="flex gap-2">
-                            <button onclick="mgOrderCheck()" class="px-4 py-1.5 bg-sky-600 text-white rounded-lg text-xs font-bold">확인</button>
-                            <button onclick="mgOrderReset()" class="px-4 py-1.5 bg-white border border-slate-300 text-slate-600 rounded-lg text-xs font-bold">다시 하기</button>
+                <div class="lg:col-span-4 mg2-card">
+                    <div class="mg2-h">전동기의 원리</div>
+                    <p class="mg2-lead">자석 사이의 코일에 전류가 흐르면 코일이 돌아요.</p>
+                    <div class="mg2-group">
+                        <div class="mg2-label">조작</div>
+                        <div class="mg2-row">
+                            <button onclick="mgMotorSet('on')" id="mg-m-on" class="mg2-btn big">전원</button>
+                            <button onclick="mgMotorSet('run')" id="mg-m-run" class="mg2-btn big">⏸ 멈춰서 보기</button>
+                            <button onclick="mgMotorSet('slow')" id="mg-m-slow" class="mg2-btn big">🐢 느리게</button>
                         </div>
-                        <p id="mg-order-fb" class="text-sm min-h-[20px]"></p>
+                        <div class="mg2-row" style="margin-top:6px">
+                            <button onclick="mgMotorSet('p')" class="mg2-btn">🔄 전지 뒤집기</button>
+                            <button onclick="mgMotorSet('m')" class="mg2-btn">🔄 자석 뒤집기</button>
+                        </div>
                     </div>
-                    <div class="lg:col-span-5 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-2">
-                        <h4 class="font-bold text-sm text-slate-700">사고력: 더 빨리 회전하는 전동기를 만드는 방법은?</h4>
-                        <textarea rows="3" class="w-full px-3 py-2 rounded-lg border-2 border-slate-300 text-sm focus:border-sky-500 focus:outline-none" placeholder="위 시뮬레이션에서 확인한 것을 바탕으로 써 보세요"></textarea>
-                        <details><summary class="cursor-pointer text-xs font-bold text-sky-700">모범 답안 보기</summary><p class="mt-1 text-sm text-slate-700 leading-relaxed">코일에 흐르는 전류를 더 세게 하여 코일 주위에 더 강한 자기장이 생기게 한다. 또는 더 센 자석을 사용하여 코일과 자석 사이에 더 큰 힘이 작용하게 한다.</p></details>
+                    <div class="mg2-group">
+                        <div class="mg2-label">전류 세기</div>
+                        <div class="mg2-row">
+                            <button onclick="mgMotorSet('i1')" id="mg-m-i1" class="mg2-btn">🔋 약하게</button>
+                            <button onclick="mgMotorSet('i2')" id="mg-m-i2" class="mg2-btn">🔋🔋 보통</button>
+                            <button onclick="mgMotorSet('i3')" id="mg-m-i3" class="mg2-btn">🔋🔋🔋 세게</button>
+                        </div>
                     </div>
+                    <div class="mg2-group">
+                        <div class="mg2-label">자석</div>
+                        <div class="mg2-row">
+                            <button onclick="mgMotorSet('b1')" id="mg-m-b1" class="mg2-btn">🧲 보통 자석</button>
+                            <button onclick="mgMotorSet('b2')" id="mg-m-b2" class="mg2-btn">🧲🧲 센 자석</button>
+                        </div>
+                    </div>
+                    <div class="mg2-group">
+                        <div class="mg2-label">화살표로 보기</div>
+                        <div class="mg2-row">
+                            <label class="mg2-chk b"><input type="checkbox" id="mg-m-showB" onchange="mgMotorSet('showB')" checked> 자기장</label>
+                            <label class="mg2-chk i"><input type="checkbox" id="mg-m-showI" onchange="mgMotorSet('showI')" checked> 전류</label>
+                            <label class="mg2-chk f"><input type="checkbox" id="mg-m-showF" onchange="mgMotorSet('showF')" checked> 힘</label>
+                        </div>
+                    </div>
+                    <div id="mg-m-obs" class="mg2-say"></div>
+                    <details class="mg2-more">
+                        <summary>더 해 보기: 정류자가 없으면?</summary>
+                        <p class="mt-2">정류자는 반 바퀴마다 코일의 전류 방향을 바꿔 줘요. 없애면 어떻게 될까요?</p>
+                        <div class="mg2-row mt-2"><button onclick="mgMotorSet('comm')" id="mg-m-comm" class="mg2-btn">정류자 있음</button></div>
+                    </details>
+                    <details class="mg2-more">
+                        <summary>생각해 보기: 전동기가 계속 도는 순서</summary>
+                        <div id="mg-order-btns" class="grid grid-cols-1 gap-2 mt-2"></div>
+                        <div id="mg-order-pick" class="text-sm text-slate-700 min-h-[20px] mt-1"></div>
+                        <div class="mg2-row mt-1">
+                            <button onclick="mgOrderCheck()" class="mg2-btn go">확인</button>
+                            <button onclick="mgOrderReset()" class="mg2-btn">다시</button>
+                        </div>
+                        <p id="mg-order-fb" class="text-sm min-h-[20px] mt-1"></p>
+                    </details>
                 </div>
             </div>
 
             <!-- ===== ④ 생활 속 활용 ===== -->
             <div id="mg-p-use" class="mg-panel hidden space-y-6">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <div class="lg:col-span-7 bg-slate-900 rounded-2xl p-4 shadow-xl">
-                        <svg id="mg-svg-spk" viewBox="0 0 640 400" class="w-full h-auto select-none"></svg>
+                    <div class="lg:col-span-8 mg2-stage">
+                        <svg id="mg-svg-spk" viewBox="0 0 640 400"></svg>
                     </div>
-                    <div class="lg:col-span-5 space-y-4">
-                        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
-                            <h3 class="font-bold text-slate-800">스피커는 어떻게 소리를 낼까? <span class="text-xs text-slate-400 font-normal">259쪽</span></h3>
-                            <p class="text-sm text-slate-600 leading-relaxed">스피커 안에는 고정된 자석과 진동판에 연결된 코일이 있어요. 코일에 흐르는 전류의 방향이 계속 바뀌면, 코일이 받는 힘의 방향도 바뀌어 진동판이 앞뒤로 떨리며 소리가 나요.</p>
-                            <div class="grid grid-cols-2 gap-2">
-                                <button onclick="mgSpkSet('on')" id="mg-k-on" class="py-2 rounded-xl text-xs font-bold border-2">전류 흘리기</button>
-                                <button onclick="mgSpkSet('sound')" id="mg-k-sound" class="py-2 rounded-xl text-xs font-bold border-2">🔈 소리 켜기</button>
+                    <div class="lg:col-span-4 mg2-card">
+                        <div class="mg2-h">🔊 스피커</div>
+                        <p class="mg2-lead">자석 앞의 코일이 앞뒤로 떨리며 진동판을 흔들어요.</p>
+                        <div class="mg2-group">
+                            <div class="mg2-label">조작</div>
+                            <div class="mg2-row">
+                                <button onclick="mgSpkSet('on')" id="mg-k-on" class="mg2-btn big">전류</button>
+                                <button onclick="mgSpkSet('sound')" id="mg-k-sound" class="mg2-btn big">🔈 소리 켜기</button>
                             </div>
-                            <div>
-                                <label class="text-xs font-bold text-slate-600">전류 방향이 바뀌는 빠르기</label>
-                                <div class="grid grid-cols-3 gap-2 mt-1">
-                                    <button onclick="mgSpkSet('f1')" id="mg-k-f1" class="py-1.5 rounded-lg text-xs font-bold border-2">느리게 (낮은 음)</button>
-                                    <button onclick="mgSpkSet('f2')" id="mg-k-f2" class="py-1.5 rounded-lg text-xs font-bold border-2">보통</button>
-                                    <button onclick="mgSpkSet('f3')" id="mg-k-f3" class="py-1.5 rounded-lg text-xs font-bold border-2">빠르게 (높은 음)</button>
-                                </div>
-                            </div>
-                            <p class="text-[11px] text-slate-400">※ 소리는 「소리 켜기」를 눌렀을 때만 작게 나요. 화면의 움직임은 보기 쉽게 실제보다 아주 느리게 그렸어요.</p>
                         </div>
+                        <div class="mg2-group">
+                            <div class="mg2-label">전류 방향이 바뀌는 빠르기</div>
+                            <div class="mg2-row">
+                                <button onclick="mgSpkSet('f1')" id="mg-k-f1" class="mg2-btn">느리게 · 낮은 음</button>
+                                <button onclick="mgSpkSet('f2')" id="mg-k-f2" class="mg2-btn">보통</button>
+                                <button onclick="mgSpkSet('f3')" id="mg-k-f3" class="mg2-btn">빠르게 · 높은 음</button>
+                            </div>
+                        </div>
+                        <div id="mg-k-say" class="mg2-say"></div>
                     </div>
                 </div>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
-                    <h4 class="font-bold text-sm text-slate-700">분류하기: 이 기구는 어떤 성질을 이용할까요?</h4>
-                    <p class="text-xs text-slate-500">「코일의 자기장」 = 전류가 흐르는 코일 주위에 생기는 자기장(전자석)을 이용 · 「코일이 받는 힘」 = 자기장 안에서 전류가 흐르는 코일이 받는 힘을 이용</p>
-                    <div id="mg-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                <div class="mg2-card">
+                    <div class="mg2-h">이 물건은 무엇을 이용할까?</div>
+                    <p class="mg2-lead">🧲 코일의 자기장(전자석) · 🔄 코일이 받는 힘(움직임)</p>
+                    <div id="mg-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3"></div>
                 </div>
             </div>
 
-            <!-- ===== 5분 정리 ===== -->
+            <!-- ===== 정리 ===== -->
             <div id="mg-p-sum" class="mg-panel hidden space-y-6">
-                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+                <div class="mg2-card space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <h3 class="font-bold text-slate-800">5분 정리 <span class="text-xs text-slate-400 font-normal">260쪽 · 빈칸을 채우고 채점해 보세요</span></h3>
+                        <div class="mg2-h">빈칸 채우기 <span class="text-xs text-slate-400 font-normal">260쪽</span></div>
                         <div class="flex gap-2">
-                            <button onclick="mgSumCheck()" class="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-lg text-sm">채점하기</button>
-                            <button onclick="quizSetScope('magnet'); switchTab('quiz'); window.scrollTo({top:0});" class="px-4 py-2 bg-white border border-blue-300 text-blue-700 font-bold rounded-lg text-sm">퀴즈에서 자기 문제 더 풀기</button>
+                            <button onclick="mgSumCheck()" class="mg2-btn go">채점하기</button>
+                            <button onclick="quizSetScope('magnet'); switchTab('quiz'); window.scrollTo({top:0});" class="mg2-btn">퀴즈 더 풀기</button>
                         </div>
                     </div>
                     <div id="mg-sum-list" class="space-y-2 text-sm text-slate-800"></div>
                     <p id="mg-sum-score" class="text-sm font-bold"></p>
-                </div>
-                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-3">
-                    <h3 class="font-bold text-slate-800">세 번째 블록 찾기: 전동기를 더 빨리 회전하게 하려면 어떻게 해야 할까?</h3>
-                    <p class="text-xs text-slate-500">모은 단서: ① 코일에 흐르는 전류가 세지면 코일 주위의 자기장이 세진다. ② 전동기 안의 코일에 전류가 흐르면 자석과 코일 사이에 밀거나 당기는 힘이 작용해 코일이 회전한다.</p>
-                    <textarea rows="3" class="w-full px-3 py-2 rounded-lg border-2 border-slate-300 text-sm focus:border-sky-500 focus:outline-none" placeholder="두 단서를 이어서 내 답을 써 보세요"></textarea>
-                    <details><summary class="cursor-pointer text-xs font-bold text-sky-700">예시 답안 보기</summary><p class="mt-1 text-sm text-slate-700 leading-relaxed">코일에 전류가 흐르면 자석과 코일 사이에 힘이 작용하여 코일이 회전한다. 코일에 흐르는 전류의 세기를 세게 하면 코일과 자석 사이에 작용하는 힘이 커져 전동기가 더 빠르게 회전한다.</p></details>
                 </div>
             </div>
         </section>
@@ -1851,7 +1796,10 @@
         // ---------- 직렬·병렬 계산 (이상적인 전원·계기 가정) ----------
         function spCalc(mode, V, R1, R2, removed, on) {
             const r = { Rt: 0, I: 0, I1: 0, I2: 0, V1: 0, V2: 0, P1: 0, P2: 0, open: false };
-            if (mode === 'series') {
+            if (mode === 'single') {
+                r.Rt = R1;
+                if (on) { r.I = V / R1; r.I1 = r.I; r.V1 = V; }
+            } else if (mode === 'series') {
                 r.open = removed !== 0;
                 r.Rt = r.open ? Infinity : R1 + R2;
                 if (on) {
@@ -1969,7 +1917,23 @@
             const removed = o.removed || 0;
             const on = o.on !== false;
             let s = '';
-            if (o.mode === 'series') {
+            if (o.mode === 'single') {
+                s += `<path d="M80 70 H560 V320 H80 Z" fill="none" stroke="#475569" stroke-width="8" stroke-linejoin="round"/>`;
+                if (o.flow && on && o.I > 0) {
+                    s += `<path d="M80 140 V70 H560 V320 H80 V250" fill="none" stroke="#60A5FA" stroke-width="4" class="electron-flow" style="animation-duration:${flowDur(o.I)}s"/>`;
+                }
+                s += svgBattery(80, 195, o.count, o.vLabel);
+                s += svgSwitch(200, 70, on);
+                s += svgLoad(330, 320, false, o.labels[0], false, (o.P || [0, 0])[0], o.bulbs);
+                if (m.A !== undefined) {
+                    s += svgMeter(560, 195, 28, 'A', 'A', m.A);
+                    s += `<text x="596" y="199" fill="#60A5FA" font-size="11" font-weight="bold">전체</text>`;
+                }
+                if (m.V1 !== undefined) {
+                    s += `<path d="M280 320 V395 H308 M380 320 V395 H352" fill="none" stroke="#EF4444" stroke-width="2" stroke-dasharray="4 4"/>`;
+                    s += svgMeter(330, 395, 22, 'V', 'V', m.V1);
+                }
+            } else if (o.mode === 'series') {
                 s += `<path d="M80 70 H560 V320 H80 Z" fill="none" stroke="#475569" stroke-width="8" stroke-linejoin="round"/>`;
                 if (o.flow && on && o.I > 0) {
                     s += `<path d="M80 140 V70 H560 V320 H80 V250" fill="none" stroke="#60A5FA" stroke-width="4" class="electron-flow" style="animation-duration:${flowDur(o.I)}s"/>`;
@@ -2025,7 +1989,9 @@
         }
 
         // ---------- 직렬·병렬 실험 상태 ----------
-        const sp = { mode: 'series', count: 2, r1: 10, r2: 20, removed: 0, on: true, history: [] };
+        const sp = { mode: 'series', count: 2, r1: 10, r2: 10, removed: 0, on: true, history: [] };
+        const SP_NAME = { single: '1개', series: '직렬', parallel: '병렬' };
+        const SP_TEXTCOL = { single: 'text-sky-700', series: 'text-orange-600', parallel: 'text-violet-600' };
 
         function spStyleGroup(ids, activeId, color) {
             const on = color === 'orange'
@@ -2040,8 +2006,8 @@
             });
         }
 
-        function spSetMode(mode) { sp.mode = mode; spUpdate(); }
-        function spSetR(which, val) { sp['r' + which] = val; spUpdate(); }
+        function spSetMode(mode) { sp.mode = mode; if (mode === 'single') sp.removed = 0; spUpdate(); }
+        function spSetR(which, val) { sp.r1 = val; sp.r2 = val; spUpdate(); }
         function spSetRemoved(n) { sp.removed = n; spUpdate(); }
         function spChangeBattery(d) {
             const n = sp.count + d;
@@ -2050,23 +2016,26 @@
         function spToggleSwitch() { sp.on = !sp.on; spUpdate(); }
 
         function spUpdate() {
+            if (sp.r1 !== sp.r2) sp.r2 = sp.r1; // 모든 전구는 같은 저항
+            if (sp.mode === 'single') sp.removed = 0;
             const V = sp.count * 1.5;
             const r = spCalc(sp.mode, V, sp.r1, sp.r2, sp.removed, sp.on);
             const isS = sp.mode === 'series';
 
             // 회로 그림
-            const meters = isS
+            const isOne = sp.mode === 'single';
+            const meters = isOne ? { A: `${fNum(r.I)} A`, V1: `${fNum(r.V1, 2)} V` } : isS
                 ? { A: `${fNum(r.I)} A`, A1: `${fNum(r.I)} A`, V1: `${fNum(r.V1, 2)} V`, V2: `${fNum(r.V2, 2)} V` }
                 : { A: `${fNum(r.I)} A`, A1: `${fNum(r.I1)} A`, A2: `${fNum(r.I2)} A`, V1: `${fNum(r.V1, 2)} V`, V2: `${fNum(r.V2, 2)} V` };
             document.getElementById('sp-svg').innerHTML = drawCircuit({
                 mode: sp.mode, count: sp.count, vLabel: `${fNum(V, 1)} V`,
-                labels: [`R₁ = ${sp.r1} Ω`, `R₂ = ${sp.r2} Ω`],
+                labels: isOne ? [`R = ${sp.r1} Ω`, ''] : [`R₁ = ${sp.r1} Ω`, `R₂ = ${sp.r2} Ω`],
                 removed: sp.removed, on: sp.on, I: r.I, I1: r.I1, I2: r.I2, P: [r.P1, r.P2],
                 meters, bulbs: true, flow: true
             });
 
             // 상단·하단 정보
-            document.getElementById('sp-mode-label').textContent = isS ? '직렬' : '병렬';
+            document.getElementById('sp-mode-label').textContent = isOne ? '전구 1개' : isS ? '직렬' : '병렬';
             const st = document.getElementById('sp-status-text');
             st.textContent = sp.on ? 'ON' : 'OFF';
             st.className = sp.on ? 'text-green-400 font-bold' : 'text-red-400 font-bold';
@@ -2089,9 +2058,9 @@
                 p.innerHTML = `1.5V`;
                 pills.appendChild(p);
             }
-            spStyleGroup(['sp-mode-series', 'sp-mode-parallel'], `sp-mode-${sp.mode}`, isS ? 'orange' : 'violet');
-            spStyleGroup(['sp-r1-10', 'sp-r1-20', 'sp-r1-30'], `sp-r1-${sp.r1}`, 'green');
-            spStyleGroup(['sp-r2-10', 'sp-r2-20', 'sp-r2-30'], `sp-r2-${sp.r2}`, 'green');
+            spStyleGroup(['sp-mode-single', 'sp-mode-series', 'sp-mode-parallel'], `sp-mode-${sp.mode}`, isOne ? 'green' : isS ? 'orange' : 'violet');
+            spStyleGroup(['sp-r-10', 'sp-r-20', 'sp-r-30'], `sp-r-${sp.r1}`, 'green');
+            document.getElementById('sp-rm-wrap').classList.toggle('hidden', isOne);
             spStyleGroup(['sp-rm-0', 'sp-rm-1', 'sp-rm-2'], `sp-rm-${sp.removed}`, 'violet');
 
             // 계기판
@@ -2103,6 +2072,7 @@
             document.getElementById('sp-m-V2').textContent = fNum(r.V2, 2);
             document.getElementById('sp-m-P1').textContent = fNum(r.P1);
             document.getElementById('sp-m-P2').textContent = fNum(r.P2);
+            if (isOne) ['sp-m-I2', 'sp-m-V2', 'sp-m-P2'].forEach(id => { document.getElementById(id).textContent = '-'; });
 
             spRenderCheck(V, r);
             spRenderCompare(V);
@@ -2113,6 +2083,14 @@
             const v = fNum(V, 1);
             if (!sp.on) {
                 box.innerHTML = `<p>스위치가 꺼져 있어서 전류가 흐르지 않아요. 스위치를 켜고 확인해 보세요.</p>`;
+                return;
+            }
+            if (sp.mode === 'single') {
+                const two = spCalc('series', V, sp.r1, sp.r1, 0, true), par = spCalc('parallel', V, sp.r1, sp.r1, 0, true);
+                box.innerHTML = `
+                    <p>① <strong>전구 1개:</strong> 전구에 전원 전압이 그대로 걸려요 → V = ${v} V</p>
+                    <p>② <strong>전류:</strong> I = V ÷ R = ${v} ÷ ${sp.r1} = ${fNum(r.I)} A</p>
+                    <p>③ <strong>이것이 비교의 기준!</strong> 같은 전구 2개를 직렬로 연결하면 전체 전류 ${fNum(two.I)} A(절반), 병렬로 연결하면 ${fNum(par.I)} A(2배)가 돼요.</p>`;
                 return;
             }
             if (sp.mode === 'series') {
@@ -2144,19 +2122,37 @@
         }
 
         function spRenderCompare(V) {
-            const s = spCalc('series', V, sp.r1, sp.r2, 0, true);
-            const p = spCalc('parallel', V, sp.r1, sp.r2, 0, true);
+            const R = sp.r1;
+            const o = spCalc('single', V, R, R, 0, true);
+            const s2 = spCalc('series', V, R, R, 0, true);
+            const p2 = spCalc('parallel', V, R, R, 0, true);
             document.getElementById('sp-compare-cond').textContent =
-                `조건: 전압 ${fNum(V, 1)} V, R₁ = ${sp.r1} Ω, R₂ = ${sp.r2} Ω에서 연결 방식만 바꿨을 때의 계산값이에요. (전구는 모두 연결, 스위치 ON 기준)`;
+                `조건: 전압 ${fNum(V, 1)} V, 전구 하나의 저항 ${R} Ω (모든 전구가 같음)에서 연결 방식만 바꿨을 때예요. 스위치 ON 기준`;
+            const COL = { single: '#0EA5E9', series: '#EA580C', parallel: '#7C3AED' };
+            // 그림 비교: 전구 밝기
+            const pic = (mode, r, n, title, bright, cur) => {
+                let svg = '';
+                const vis = 2.4 * (r.P1 / (o.P1 || 1)); // 1개일 때를 기준으로 밝기 차이가 잘 보이게
+                for (let i = 0; i < n; i++) svg += svgBulb(n === 1 ? 150 : 115 + i * 70, 44, vis, false, 'down');
+                const on = sp.mode === mode;
+                return `<div class="rounded-xl p-3 border-2" style="border-color:${on ? COL[mode] : '#E2E8F0'}; background:${on ? '#F8FAFC' : '#fff'}">
+                    <div class="text-sm font-bold" style="color:${COL[mode]}">${title}</div>
+                    <div class="bg-slate-900 rounded-lg mt-2"><svg viewBox="0 0 300 90" class="w-full h-auto">${svg}</svg></div>
+                    <div class="text-xs text-slate-700 mt-2 leading-relaxed">💡 전구 하나의 밝기: <strong>${bright}</strong><br>🔵 전체 전류: <strong>${cur}</strong></div>
+                </div>`;
+            };
+            document.getElementById('sp-compare-pics').innerHTML =
+                pic('single', o, 1, '전구 1개 (기준)', '기준', '기준') +
+                pic('series', s2, 2, '직렬 연결 (2개)', '1개일 때보다 어두움', '1개일 때의 절반') +
+                pic('parallel', p2, 2, '병렬 연결 (2개)', '1개일 때와 같음', '1개일 때의 2배');
             const rows = [
-                { t: '합성 저항', u: 'Ω', a: s.Rt, b: p.Rt, d: 2 },
-                { t: '전체 전류', u: 'A', a: s.I, b: p.I, d: 3 },
-                { t: '전구 1의 전력 (밝기)', u: 'W', a: s.P1, b: p.P1, d: 3 },
-                { t: '전구 2의 전력 (밝기)', u: 'W', a: s.P2, b: p.P2, d: 3 },
+                { t: '합성 저항', u: 'Ω', v: [o.Rt, s2.Rt, p2.Rt], d: 2 },
+                { t: '전체 전류', u: 'A', v: [o.I, s2.I, p2.I], d: 3 },
+                { t: '전구 하나의 전력 (밝기)', u: 'W', v: [o.P1, s2.P1, p2.P1], d: 3 },
             ];
             const body = document.getElementById('sp-compare-body');
             body.innerHTML = rows.map(row => {
-                const max = Math.max(row.a, row.b) || 1;
+                const max = Math.max(...row.v) || 1;
                 const bar = (val, color, name) => `
                     <div class="flex items-center gap-2 group" title="${name} ${row.t}: ${fNum(val, row.d)} ${row.u}">
                         <span class="w-8 text-[11px] text-slate-500 shrink-0">${name}</span>
@@ -2167,39 +2163,31 @@
                     </div>`;
                 return `<div class="space-y-1.5">
                     <div class="text-xs font-bold text-slate-700">${row.t}</div>
-                    ${bar(row.a, '#EA580C', '직렬')}
-                    <div class="h-0.5"></div>
-                    ${bar(row.b, '#7C3AED', '병렬')}
+                    ${bar(row.v[0], COL.single, '1개')}
+                    ${bar(row.v[1], COL.series, '직렬')}
+                    ${bar(row.v[2], COL.parallel, '병렬')}
                 </div>`;
             }).join('');
-
-            const ratio = p.I / s.I;
-            let msg = `💡 병렬 연결의 합성 저항(${fNum(p.Rt, 2)} Ω)이 직렬(${fNum(s.Rt, 2)} Ω)보다 작아서, 전체 전류는 병렬일 때 <strong>${fNum(ratio, 2)}배</strong> 더 많이 흘러요. `;
-            msg += `전구 하나하나도 병렬일 때 더 밝아요. 병렬에서는 전구마다 전원 전압이 다 걸리기 때문이에요.`;
-            if (sp.r1 !== sp.r2) {
-                const big = sp.r1 > sp.r2 ? 1 : 2, small = big === 1 ? 2 : 1;
-                msg += `<br>🔍 두 전구의 저항이 다를 때: <strong>직렬</strong>에서는 저항이 큰 <strong>전구 ${big}</strong>이(가), <strong>병렬</strong>에서는 저항이 작은 <strong>전구 ${small}</strong>이(가) 더 밝아요.`;
-            } else {
-                msg += `<br>🔍 두 전구의 저항이 같으면 직렬이든 병렬이든 두 전구의 밝기는 서로 같아요. R₁과 R₂를 다르게 바꿔 보세요!`;
-            }
-            document.getElementById('sp-compare-summary').innerHTML = msg;
+            document.getElementById('sp-compare-summary').innerHTML =
+                `💡 <strong>직렬</strong>: 합성 저항이 1개일 때의 2배(${fNum(s2.Rt, 2)} Ω)가 되어 전체 전류가 절반으로 줄어요. 전구마다 전압이 반씩만 걸려서 <strong>1개일 때보다 어두워요.</strong><br>` +
+                `💡 <strong>병렬</strong>: 합성 저항이 1개일 때의 절반(${fNum(p2.Rt, 2)} Ω)이 되어 전체 전류가 2배가 돼요. 전구마다 전원 전압이 그대로 걸려서 <strong>1개일 때와 밝기가 같아요.</strong>`;
         }
 
         function spPreset(k) {
             const g = document.getElementById('sp-guide');
             sp.on = true; sp.removed = 0;
             if (k === 'A') {
-                Object.assign(sp, { mode: 'series', count: 3, r1: 10, r2: 20 });
-                g.textContent = '실험 A: 직렬 연결에서 R₂를 10Ω → 20Ω → 30Ω으로 바꿔 보세요. V₁ + V₂는 항상 전원 전압과 같을까요? 저항이 큰 쪽에 전압이 더 걸리나요? 값을 기록표에 추가해 비교해 보세요.';
+                Object.assign(sp, { mode: 'series', count: 2, r1: 10, r2: 10 });
+                g.textContent = '실험 A: 같은 전구 2개를 직렬로 연결했어요. V₁ + V₂는 전원 전압과 같을까요? 전압이 어떻게 나뉘나요? 「1개만 연결」로 바꿔 전체 전류도 비교해 보세요.';
             } else if (k === 'B') {
-                Object.assign(sp, { mode: 'parallel', count: 2, r1: 10, r2: 30 });
-                g.textContent = '실험 B: 병렬 연결에서 I₁ + I₂와 전체 전류 I를 비교해 보세요. 전압계 V₁, V₂는 어떤 값인가요? 저항이 작은 쪽에 전류가 더 흐르나요?';
+                Object.assign(sp, { mode: 'parallel', count: 2, r1: 10, r2: 10 });
+                g.textContent = '실험 B: 같은 전구 2개를 병렬로 연결했어요. I₁ + I₂와 전체 전류 I를 비교해 보세요. 「1개만 연결」로 바꾸면 전체 전류는 어떻게 달라지나요?';
             } else if (k === 'C') {
                 Object.assign(sp, { mode: 'series', count: 2, r1: 20, r2: 20 });
                 g.textContent = '실험 C: 「전구 1 빼기」를 눌러 보세요. 직렬에서는 어떻게 되나요? 그다음 「병렬 연결」로 바꾸고 다시 전구를 빼 보세요. 집의 전기 배선은 어느 쪽이어야 할까요?';
             } else if (k === 'D') {
-                Object.assign(sp, { mode: 'series', count: 2, r1: 10, r2: 10 });
-                g.textContent = '실험 D: 같은 전구 2개를 직렬 ↔ 병렬로 바꾸면서 전구 밝기와 전체 전류를 비교해 보세요. 아래 「한눈에 비교」 카드도 함께 보세요!';
+                Object.assign(sp, { mode: 'single', count: 2, r1: 10, r2: 10 });
+                g.textContent = '실험 D: 먼저 전구 1개의 밝기와 전체 전류를 보세요. 그다음 「직렬 연결」 → 「병렬 연결」로 바꾸며 1개일 때와 비교해 보세요. 아래 「한눈에 비교」 카드도 함께 보세요!';
             }
             spUpdate();
         }
@@ -2231,11 +2219,11 @@
             tb.innerHTML = sp.history.map(h => `
                 <tr class="hover:bg-slate-50">
                     <td class="px-2 py-1.5 text-slate-500 font-bold">${h.id}</td>
-                    <td class="px-2 py-1.5 font-bold ${h.mode === 'series' ? 'text-orange-600' : 'text-violet-600'}">${h.mode === 'series' ? '직렬' : '병렬'}</td>
+                    <td class="px-2 py-1.5 font-bold ${SP_TEXTCOL[h.mode]}">${SP_NAME[h.mode]}</td>
                     <td class="px-2 py-1.5">${h.removed ? '전구 ' + h.removed : '-'}</td>
                     <td class="px-2 py-1.5 text-red-600 font-bold">${fNum(h.V, 1)}</td>
                     <td class="px-2 py-1.5">${h.r1}</td>
-                    <td class="px-2 py-1.5">${h.r2}</td>
+                    <td class="px-2 py-1.5">${h.mode === 'single' ? '-' : h.r2}</td>
                     <td class="px-2 py-1.5 text-emerald-600 font-bold">${h.Rt === Infinity ? '∞' : fNum(h.Rt, 2)}</td>
                     <td class="px-2 py-1.5 text-blue-600 font-bold">${fNum(h.I, 4)}</td>
                     <td class="px-2 py-1.5">${fNum(h.I1, 4)}</td>
@@ -2261,8 +2249,8 @@
             tb.innerHTML = sp.history.length ? sp.history.map(h => `
                 <tr class="hover:bg-slate-50">
                     <td class="px-2 py-1.5 text-slate-500 font-bold">${h.id}회</td>
-                    <td class="px-2 py-1.5 font-bold ${h.mode === 'series' ? 'text-orange-600' : 'text-violet-600'}">${h.mode === 'series' ? '직렬' : '병렬'}</td>
-                    <td class="px-2 py-1.5">${h.r1}, ${h.r2}</td>
+                    <td class="px-2 py-1.5 font-bold ${SP_TEXTCOL[h.mode]}">${SP_NAME[h.mode]}</td>
+                    <td class="px-2 py-1.5">${h.mode === 'single' ? h.r1 : h.r1 + ', ' + h.r2}</td>
                     <td class="px-2 py-1.5">${h.removed ? '전구 ' + h.removed : '-'}</td>
                     <td class="px-2 py-1.5 text-red-600 font-bold">${fNum(h.V, 1)}</td>
                     <td class="px-2 py-1.5 text-blue-600 font-extrabold">${fNum(h.I, 4)}</td>
@@ -2287,10 +2275,10 @@
                 sb.innerHTML = keys.map(k => {
                     const g = groups[k], [mode, a, b] = k.split('|'), R1 = +a, R2 = +b;
                     const meas = g.reduce((s, h) => s + h.V / h.I, 0) / g.length;
-                    const calc = mode === 'series' ? R1 + R2 : (R1 * R2) / (R1 + R2);
-                    const how = mode === 'series' ? `${R1} + ${R2}` : `(${R1} × ${R2}) ÷ (${R1} + ${R2})`;
-                    return `<tr><td class="px-2 py-1.5 font-bold ${mode === 'series' ? 'text-orange-600' : 'text-violet-600'}">${mode === 'series' ? '직렬' : '병렬'}</td>
-                        <td class="px-2 py-1.5">${R1}, ${R2}</td><td class="px-2 py-1.5">${g.length}</td>
+                    const calc = mode === 'single' ? R1 : mode === 'series' ? R1 + R2 : (R1 * R2) / (R1 + R2);
+                    const how = mode === 'single' ? `전구 1개 = ${R1}` : mode === 'series' ? `${R1} + ${R2}` : `(${R1} × ${R2}) ÷ (${R1} + ${R2})`;
+                    return `<tr><td class="px-2 py-1.5 font-bold ${SP_TEXTCOL[mode]}">${SP_NAME[mode]}</td>
+                        <td class="px-2 py-1.5">${mode === 'single' ? R1 : R1 + ', ' + R2}</td><td class="px-2 py-1.5">${g.length}</td>
                         <td class="px-2 py-1.5 font-bold text-emerald-700">${fNum(meas, 2)}</td><td class="px-2 py-1.5 font-bold">${fNum(calc, 2)}</td>
                         <td class="px-2 py-1.5 text-slate-500">${how}</td></tr>`;
                 }).join('');
@@ -2324,10 +2312,10 @@
             let si = 0, pi = 0;
             spChartInstance.data.datasets = keys.map(k => {
                 const [mode, a, b] = k.split('|'), isS = mode === 'series';
-                const color = isS ? SP_SERIES_COLORS[si++ % SP_SERIES_COLORS.length] : SP_PAR_COLORS[pi++ % SP_PAR_COLORS.length];
+                const color = mode === 'single' ? '#0EA5E9' : isS ? SP_SERIES_COLORS[si++ % SP_SERIES_COLORS.length] : SP_PAR_COLORS[pi++ % SP_PAR_COLORS.length];
                 const pts = [{ x: 0, y: 0 }, ...groups[k].map(h => ({ x: +fNum(h.V, 2), y: +fNum(h.I, 4) }))].sort((p, q) => p.x - q.x);
-                return { label: `${isS ? '직렬' : '병렬'} ${a} Ω·${b} Ω`, data: pts, showLine: true, borderColor: color, backgroundColor: color,
-                    borderWidth: 2, borderDash: isS ? [] : [6, 4], pointRadius: pts.map(p => p.x === 0 ? 0 : 6), pointStyle: isS ? 'circle' : 'rectRot' };
+                return { label: mode === 'single' ? `1개 ${a} Ω` : `${isS ? '직렬' : '병렬'} ${a} Ω·${b} Ω`, data: pts, showLine: true, borderColor: color, backgroundColor: color,
+                    borderWidth: 2, borderDash: isS ? [] : [6, 4], pointRadius: pts.map(p => p.x === 0 ? 0 : 6), pointStyle: mode === 'single' ? 'triangle' : isS ? 'circle' : 'rectRot' };
             });
             spChartInstance.update();
         }
@@ -2373,7 +2361,7 @@
             return { V: 3, R1: 10, R2: 20 };
         }
         function spLab(mode, V, R1, R2) {
-            return isLabCfg(V, R1, R2) ? { tab: 'sp', cfg: { mode, count: V / 1.5, r1: R1, r2: R2 } } : null;
+            return isLabCfg(V, R1, R2) && R1 === R2 ? { tab: 'sp', cfg: { mode, count: V / 1.5, r1: R1, r2: R2 } } : null;
         }
         function circ(mode, V, l1, l2, meters, extra) {
             return Object.assign({ mode, count: battCount(V), vLabel: V === null ? '? V' : `${fNum(V, 1)} V`, labels: [l1, l2], meters: meters || {}, bulbs: false, flow: false, on: true }, extra || {});
@@ -2789,7 +2777,7 @@
                     type: '자기 · 코일의 극 찾기', answer: d > 0 ? 0 : 1, svg: mgQuizCoilSvg(d),
                     text: '그림과 같이 코일에 전류가 흐를 때, 코일의 <strong>오른쪽 끝</strong>은 무슨 극이 될까요?',
                     choices: ['N극', 'S극'],
-                    choiceHints: { [d > 0 ? 1 : 0]: '오른손 <strong>네 손가락</strong>을 앞쪽 도선의 화살표(전류) 방향으로 감아쥐어 보세요. 엄지가 가리키는 쪽이 N극이에요. 엄지를 전류 방향에 두는 것은 직선 도선일 때예요.' },
+                    choiceHints: { [d > 0 ? 1 : 0]: '오른손 <strong>네 손가락</strong>을 앞쪽 도선의 화살표(전류) 방향으로 감아쥐어 보세요. 엄지가 가리키는 쪽이 N극이에요.' },
                     steps: [`앞쪽 도선의 전류가 ${d > 0 ? '아래로' : '위로'} 흘러요.`, '오른손 네 손가락을 전류 방향으로 감아쥐면 엄지가 코일의 자기장 방향(N극 쪽)을 가리켜요.', `엄지가 ${d > 0 ? '오른쪽' : '왼쪽'}을 가리키므로 오른쪽 끝은 <strong>${d > 0 ? 'N극' : 'S극'}</strong>이에요.`],
                     lab: { tab: 'mag', act: 'coil', cfg: { dir: d, on: true, hand: true } }
                 });
@@ -2886,20 +2874,6 @@
                     lab: { tab: 'mag', act: 'use' }
                 });
             },
-            function magWire() {
-                const dir = Math.random() < 0.5 ? 1 : -1, pos = pick(['r', 'l', 't', 'b']);
-                // ⊙(dir=+1)이면 시계 반대 방향: 오른쪽→위, 위→왼쪽, 왼쪽→아래, 아래→오른쪽
-                const ccw = { r: 0, t: 2, l: 1, b: 3 }, cw = { r: 1, t: 3, l: 0, b: 2 };
-                const ans = dir > 0 ? ccw[pos] : cw[pos];
-                return MQ({
-                    type: '자기 · (선택) 직선 도선 주위의 자기장', answer: ans, svg: mgQuizWireSvg(dir, pos),
-                    text: `전류가 흐르는 직선 도선을 위에서 내려다본 모습이에요. 도선의 <strong>${{ r: '오른쪽', l: '왼쪽', t: '위쪽', b: '아래쪽' }[pos]}</strong>에 놓인 나침반 바늘의 N극은 어느 쪽을 가리킬까요? (지구 자기장은 생각하지 않아요)`,
-                    choices: ['위쪽', '아래쪽', '왼쪽', '오른쪽'],
-                    choiceHints: { 0: '오른손 엄지를 전류 방향(⊙ 나옴, ⊗ 들어감)으로 두고 감아쥐어 보세요.', 1: '오른손 엄지를 전류 방향(⊙ 나옴, ⊗ 들어감)으로 두고 감아쥐어 보세요.', 2: '오른손 엄지를 전류 방향(⊙ 나옴, ⊗ 들어감)으로 두고 감아쥐어 보세요.', 3: '오른손 엄지를 전류 방향(⊙ 나옴, ⊗ 들어감)으로 두고 감아쥐어 보세요.' },
-                    steps: [`전류가 ${dir > 0 ? '화면에서 나오는(⊙)' : '화면으로 들어가는(⊗)'} 방향이에요.`, `오른손 엄지를 전류 방향으로 두고 감아쥐면 네 손가락이 <strong>${dir > 0 ? '시계 반대 방향' : '시계 방향'}</strong>으로 감겨요.`, `그래서 이 자리의 나침반 N극은 <strong>${['위쪽', '아래쪽', '왼쪽', '오른쪽'][ans]}</strong>을 가리켜요.`],
-                    lab: { tab: 'mag', act: 'wire', cfg: { on: true, dir } }
-                });
-            }
         ];
 
         const POOLS = { series: GEN_SERIES, parallel: GEN_PARALLEL, compare: GEN_COMPARE, power: GEN_POWER, magnet: GEN_MAGNET, basic: GEN_BASIC };
@@ -3335,16 +3309,15 @@
         const MG = {
             act: 'intro', prev: {}, noAnim: false,
             intro: { lines: true, iron: false, flip: 1, drag: { x: 560, y: 70 } },
-            wire: { on: false, dir: 1, level: 2, drag: { x: 560, y: 390 } },
             coil: { on: false, dir: 1, level: 2, hand: false, lines: true, predict: null, drag: { x: 590, y: 330 } },
             two: { d2: 1 },
-            swing: { on: false, face: 'N', dir: 1, level: 1, rows: [] },
-            foil: { on: false, dir: 1 },
-            motor: { on: false, slow: false, I: 2, B: 1, comm: true, th: Math.PI / 2, w: 0, s: -1, flash: 0, wAvg: 0, obsT: 0 },
+            swing: { on: false, face: 'N', dir: 1, level: 2 },
+            motor: { on: false, run: true, slow: false, I: 2, B: 1, p: 1, m: 1, comm: true, showB: true, showI: true, showF: true, th: 0.35, w: 0, s1: 0, flash: 0, wAvg: 0, obsT: 0 },
             spk: { on: false, f: 2, sound: false, t: 0 },
             order: []
         };
-        const MGC = { copper: '#F59E0B', copperDark: '#92400E', field: '#38BDF8', N: '#EF4444', S: '#3B82F6', ink: '#E2E8F0', dim: '#94A3B8', bg: '#0F172A' };
+        const MGC = { copper: '#F59E0B', copperDark: '#92400E', field: '#38BDF8', N: '#EF4444', S: '#3B82F6', ink: '#E2E8F0', dim: '#94A3B8', bg: '#0F172A', cur: '#FDE047', force: '#34D399' };
+        const MG_LV = ['', '약하게', '보통', '세게'];
 
         // ---------- 공용 도우미 ----------
         function mgHead(x, y, dx, dy, color, s = 7) {
@@ -3353,13 +3326,31 @@
             return `<polygon points="${p(x + ux * s, y + uy * s)} ${p(x - ux * s * 0.6 + px * s * 0.7, y - uy * s * 0.6 + py * s * 0.7)} ${p(x - ux * s * 0.6 - px * s * 0.7, y - uy * s * 0.6 - py * s * 0.7)}" fill="${color}"/>`;
         }
         function mgArrow(x1, y1, x2, y2, color, w = 3, s = 9) {
-            return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/>` + mgHead(x2, y2, x2 - x1, y2 - y1, color, s);
+            return `<line x1="${x1.toFixed ? x1.toFixed(1) : x1}" y1="${y1.toFixed ? y1.toFixed(1) : y1}" x2="${x2.toFixed ? x2.toFixed(1) : x2}" y2="${y2.toFixed ? y2.toFixed(1) : y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/>` + mgHead(x2, y2, x2 - x1, y2 - y1, color, s);
         }
         function mgText(x, y, t, color = MGC.ink, size = 12, anchor = 'middle', weight = 'bold') {
             return `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}">${t}</text>`;
         }
+        function mgTag(x, y, t, color, size = 14, bg = MGC.bg) {
+            const w = t.length * size * 0.95 + 14;
+            return `<rect x="${(x - w / 2).toFixed(1)}" y="${(y - size - 4).toFixed(1)}" width="${w.toFixed(1)}" height="${size + 12}" rx="8" fill="${bg}" opacity="0.85"/>` + mgText(x, y, t, color, size);
+        }
         function mgPole(x, y, letter, r = 13) {
             return `<circle cx="${x}" cy="${y}" r="${r}" fill="${letter === 'N' ? MGC.N : MGC.S}"/>` + mgText(x, y + r * 0.38, letter, '#fff', r * 1.05, 'middle', '800');
+        }
+        // 전지 그림: cells 개를 가로로 이어 붙임. plusLeft = true 이면 (+)극이 왼쪽
+        function mgBattery(cx, cy, cells, plusLeft) {
+            const cw = 36, ch = 22, w = cells * cw, x0 = cx - w / 2;
+            let h = '';
+            for (let i = 0; i < cells; i++) {
+                const x = x0 + i * cw;
+                h += `<rect x="${x + 3}" y="${cy - ch / 2}" width="${cw - 6}" height="${ch}" rx="4" fill="#334155" stroke="#94A3B8" stroke-width="1.5"/>`;
+                h += `<rect x="${plusLeft ? x + 3 : x + cw - 13}" y="${cy - ch / 2}" width="10" height="${ch}" rx="3" fill="#F59E0B"/>`;
+                h += `<rect x="${plusLeft ? x : x + cw - 3}" y="${cy - 4}" width="3" height="8" fill="#CBD5E1"/>`;
+            }
+            h += mgText(x0 - 10, cy + 6, plusLeft ? '+' : '−', plusLeft ? '#F87171' : '#60A5FA', 18, 'middle', '800');
+            h += mgText(x0 + w + 10, cy + 6, plusLeft ? '−' : '+', plusLeft ? '#60A5FA' : '#F87171', 18, 'middle', '800');
+            return { svg: h, left: x0 - 20, right: x0 + w + 20 };
         }
         // 나침반: deg = 바늘 N극이 가리키는 화면 각도 (0 = 오른쪽, 90 = 아래)
         function mgCompass(key, x, y, deg, drag) {
@@ -3382,7 +3373,6 @@
         }
         const mgDeg = (bx, by) => Math.atan2(by, bx) * 180 / Math.PI;
 
-        // 두 자극(N, S) 모형으로 자기장 계산
         function mgPoleField(poles) {
             return (x, y) => {
                 let bx = 0, by = 0;
@@ -3393,7 +3383,6 @@
                 return [bx, by];
             };
         }
-        // 자기장 선 따라 그리기 (N극에서 출발해 S극까지)
         function mgFieldLines(N, S, angles, color, opacity, width, H = 440) {
             const field = mgPoleField([{ x: N.x, y: N.y, q: 1 }, { x: S.x, y: S.y, q: -1 }]);
             const out = Math.sign(N.x - S.x) >= 0 ? 0 : 180;
@@ -3427,7 +3416,6 @@
                     const fromN = trace(N, S, out + sg * a, 1);
                     s += draw(fromN.pts);
                     if (!fromN.reached) {
-                        // 화면 밖으로 나간 선은 S극 쪽에서 거꾸로 따라가 대칭으로 그림 (화살표는 S극으로 들어가는 방향)
                         const fromS = trace(S, N, out + 180 - sg * a, -1);
                         s += draw(fromS.pts.slice().reverse());
                     }
@@ -3436,25 +3424,25 @@
             return s;
         }
 
-        // 버튼 강조
-        function mgBtn(id, active, tone = 'sky') {
+        // 버튼 모양: kind = on | pick | go | off | '' (보통)
+        function mgSel(id, kind) {
             const el = document.getElementById(id);
             if (!el) return;
-            if (!el.dataset.base) el.dataset.base = el.className; // 처음 클래스(크기·모양)만 기억
-            const on = tone === 'amber' ? 'bg-amber-100 border-amber-500 text-amber-900' : tone === 'red' ? 'bg-red-500 border-red-500 text-white' : tone === 'green' ? 'bg-emerald-500 border-emerald-500 text-slate-900' : 'bg-sky-50 border-sky-500 text-sky-800';
-            el.className = el.dataset.base + ' ' + (active ? on : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50');
+            ['on', 'pick', 'go', 'off'].forEach(k => el.classList.remove(k));
+            if (kind) el.classList.add(kind);
         }
+        function mgBtn(id, active, tone) { mgSel(id, active ? (tone === 'amber' ? 'pick' : 'on') : ''); }
         function mgSwitchBtn(id, on, label) {
-            mgBtn(id, true, on ? 'green' : 'red');
-            document.getElementById(id).textContent = `${label}: ${on ? 'ON' : 'OFF'}`;
+            mgSel(id, on ? 'go' : 'off');
+            document.getElementById(id).textContent = `${on ? '🟢' : '⚪'} ${label} ${on ? '켜짐' : '꺼짐'}`;
         }
         function mgChoice(boxId, choices, ans, explain, hints) {
             const box = document.getElementById(boxId), fb = document.getElementById(boxId + '-fb');
-            box.innerHTML = choices.map((c, i) => `<button data-i="${i}" class="px-3 py-1.5 rounded-lg text-xs font-bold border-2 border-slate-200 bg-white text-slate-700 hover:bg-slate-50">${c}</button>`).join('');
+            box.innerHTML = choices.map((c, i) => `<button data-i="${i}" class="mg2-btn">${c}</button>`).join('');
             box.querySelectorAll('button').forEach(b => b.onclick = () => {
                 const i = +b.dataset.i, ok = i === ans;
-                box.querySelectorAll('button').forEach(x => x.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-red-400', 'bg-red-50'));
-                b.classList.add(ok ? 'border-emerald-500' : 'border-red-400', ok ? 'bg-emerald-50' : 'bg-red-50');
+                box.querySelectorAll('button').forEach(x => x.classList.remove('go', 'pick'));
+                b.classList.add(ok ? 'go' : 'pick');
                 fb.innerHTML = ok ? `<span class="text-emerald-700 font-bold">정답! ${explain}</span>` : `<span class="text-red-600">${(hints && hints[i]) || '다시 생각해 보세요.'}</span>`;
             });
         }
@@ -3483,12 +3471,12 @@
                 const x = cx - halfLen + i * step;
                 if (i < turns - 1) back += `<line x1="${x + 5}" y1="${cy + R}" x2="${x + step - 5}" y2="${cy - R}" stroke="${MGC.copperDark}" stroke-width="2.5" opacity="0.8"/>`;
                 front += `<line x1="${x - 5}" y1="${cy - R}" x2="${x + 5}" y2="${cy + R}" stroke="${MGC.copper}" stroke-width="5" stroke-linecap="round"/>`;
-                if (on && i % 2 === 1) front += mgHead(x, cy - R * 0.45, 10 * d, 2 * R * d, '#FEF3C7', as);
+                if (on && i % 2 === 1) front += mgHead(x, cy - R * 0.45, 10 * d, 2 * R * d, MGC.cur, as);
             }
             return { back, front };
         }
 
-        // ---------- 도입 ----------
+        // ---------- 자기장이란? ----------
         function mgIntroToggle(k) {
             if (k === 'flip') MG.intro.flip *= -1; else MG.intro[k] = !MG.intro[k];
             mgIntro();
@@ -3508,66 +3496,18 @@
                 }
             }
             if (st.lines) h += mgFieldLines(N, S, [8, 22, 38, 56, 78, 102, 128], MGC.field, 0.8, 2);
-            // 자석
             const left = f > 0 ? 'S' : 'N', right = f > 0 ? 'N' : 'S';
             h += `<rect x="${cx - 90}" y="${cy - 23}" width="90" height="46" rx="4" fill="${left === 'N' ? MGC.N : MGC.S}"/><rect x="${cx}" y="${cy - 23}" width="90" height="46" rx="4" fill="${right === 'N' ? MGC.N : MGC.S}"/>`;
             h += mgText(cx - 45, cy + 9, left, '#fff', 24, 'middle', '800') + mgText(cx + 45, cy + 9, right, '#fff', 24, 'middle', '800');
-            // 나침반
             const fixed = [[320, 110], [320, 330], [490, 220], [150, 220], [460, 120], [180, 320], [460, 320], [180, 120]];
             fixed.forEach(([x, y], i) => { const [bx, by] = field(x, y); h += mgCompass('in' + i, x, y, mgDeg(bx, by)); });
             const dg = st.drag, [bx, by] = field(dg.x, dg.y);
             h += mgCompass('in-drag', dg.x, dg.y, mgDeg(bx, by), true);
-            h += mgText(20, 30, '막대자석 주위의 자기장', MGC.ink, 15, 'start');
             mgPaint(document.getElementById('mg-svg-intro'), h);
             mgBtn('mg-in-lines', st.lines); mgBtn('mg-in-iron', st.iron);
-        }
-
-        // ---------- 직선 도선 (선택) ----------
-        function mgWireSet(k) {
-            const st = MG.wire;
-            if (k === 'on') st.on = !st.on; else if (k === 'dir') st.dir *= -1; else st.level = +k.slice(1);
-            mgWire();
-        }
-        function mgWire() {
-            const st = MG.wire, cx = 320, cy = 220;
-            // dir = +1: 전류가 화면에서 나오는 방향(⊙) → 시계 반대 방향 자기장
-            const field = (x, y) => {
-                let bx = 0, by = -1; // 지구 자기장: 화면 위쪽이 북쪽
-                if (st.on) {
-                    const dx = x - cx, dy = y - cy, r = Math.hypot(dx, dy) || 1, k = 130 * st.level / r;
-                    bx += st.dir * k * (dy / r); by += st.dir * k * (-dx / r);
-                }
-                return [bx, by];
-            };
-            let h = '';
-            if (st.on) {
-                [50, 85, 125, 170].forEach((r, i) => {
-                    const op = (0.95 - i * 0.18) * (0.55 + 0.15 * st.level);
-                    h += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${MGC.field}" stroke-width="2" opacity="${op.toFixed(2)}"/>`;
-                    [0, 90, 180, 270].forEach(a => {
-                        const t = a * Math.PI / 180, x = cx + r * Math.cos(t), y = cy + r * Math.sin(t);
-                        h += `<g opacity="${op.toFixed(2)}">${mgHead(x, y, st.dir * Math.sin(t), -st.dir * Math.cos(t), MGC.field, 7)}</g>`;
-                    });
-                });
-            }
-            h += `<circle cx="${cx}" cy="${cy}" r="20" fill="#475569" stroke="${MGC.copper}" stroke-width="4"/>`;
-            h += st.on && st.dir > 0 ? `<circle cx="${cx}" cy="${cy}" r="5" fill="${MGC.copper}"/>`
-                : st.on ? `<path d="M${cx - 9} ${cy - 9} L${cx + 9} ${cy + 9} M${cx + 9} ${cy - 9} L${cx - 9} ${cy + 9}" stroke="${MGC.copper}" stroke-width="4"/>` : '';
-            for (let i = 0; i < 8; i++) {
-                const t = i * Math.PI / 4, x = cx + 105 * Math.cos(t), y = cy + 105 * Math.sin(t), [bx, by] = field(x, y);
-                h += mgCompass('w' + i, x, y, mgDeg(bx, by));
-            }
-            [[cx, cy - 190], [cx + 250, cy]].forEach(([x, y], i) => { const [bx, by] = field(x, y); h += mgCompass('wf' + i, x, y, mgDeg(bx, by)); });
-            const dg = st.drag, [bx, by] = field(dg.x, dg.y);
-            h += mgCompass('w-drag', dg.x, dg.y, mgDeg(bx, by), true);
-            h += mgText(20, 30, `도선의 전류: ${st.on ? (st.dir > 0 ? '⊙ 화면 밖으로 나옴' : '⊗ 화면 안으로 들어감') : '흐르지 않음'}`, MGC.ink, 14, 'start');
-            h += mgText(20, 50, '북쪽 ↑ (지구 자기장)', MGC.dim, 11, 'start', 'normal');
-            mgPaint(document.getElementById('mg-svg-wire'), h);
-            mgSwitchBtn('mg-w-on', st.on, '스위치');
-            [1, 2, 3].forEach(l => mgBtn('mg-w-l' + l, st.level === l));
-            document.getElementById('mg-w-obs').innerHTML = !st.on
-                ? '스위치를 켜기 전에는 모든 나침반이 지구 자기장 방향(북쪽, 화면 위쪽)을 가리켜요. 스위치를 켜 보세요!'
-                : `나침반 바늘이 도선을 중심으로 <strong>${st.dir > 0 ? '시계 반대 방향' : '시계 방향'}</strong>으로 둘러서요. 도선에서 <strong>멀어질수록</strong> 자기장이 약해서 바늘이 지구 자기장 쪽으로 덜 돌아가요. 전류 방향을 바꾸면 자기장 방향도 반대가 돼요.`;
+            document.getElementById('mg-in-say').innerHTML = st.iron
+                ? '✨ 철가루가 <b>자기장 선을 따라</b> 늘어서요. 양 끝(극) 근처에 가장 많이 모여요.'
+                : '🧭 자석 바깥에서 자기장은 <b>N극에서 나와 S극으로</b> 들어가요.';
         }
 
         // ---------- ① 코일의 자기장 ----------
@@ -3590,18 +3530,16 @@
                 return [bx, by - 1];
             };
             let h = '';
-            // 전원 장치·도선
-            const plusLeft = d > 0, wire = st.on ? '#CBD5E1' : '#64748B';
-            h += `<path d="M${cx - hl} ${cy + R} V385 H245 M${cx + hl} ${cy + R} V385 H355" fill="none" stroke="${wire}" stroke-width="4"/>`;
+            // 전지·도선
+            const bat = mgBattery(300, 392, st.level, d > 0), wire = st.on ? '#CBD5E1' : '#64748B';
+            h += `<path d="M${cx - hl} ${cy + R} V392 H${bat.left} M${cx + hl} ${cy + R} V392 H${bat.right}" fill="none" stroke="${wire}" stroke-width="4"/>`;
+            h += bat.svg;
+            // 스위치
             h += `<rect x="${cx - hl - 8}" y="282" width="16" height="44" fill="${MGC.bg}"/>`;
             h += `<circle cx="${cx - hl}" cy="324" r="4" fill="#94A3B8"/><circle cx="${cx - hl}" cy="284" r="4" fill="#94A3B8"/>`;
             h += `<line x1="${cx - hl}" y1="324" x2="${st.on ? cx - hl : cx - hl + 22}" y2="${st.on ? 286 : 292}" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>`;
-            h += mgText(cx - hl - 14, 308, '스위치', '#CBD5E1', 11, 'end');
-            h += `<rect x="225" y="362" width="150" height="48" rx="8" fill="#1E293B" stroke="#475569" stroke-width="2"/>` + mgText(300, 391, '전원 장치', '#CBD5E1', 12);
-            h += mgText(245, 380, plusLeft ? '+' : '−', plusLeft ? '#F87171' : '#60A5FA', 16, 'middle', '800') + mgText(355, 380, plusLeft ? '−' : '+', plusLeft ? '#60A5FA' : '#F87171', 16, 'middle', '800');
-            if (st.on) {
-                h += mgHead(cx - hl, 345, 0, d > 0 ? -1 : 1, '#FDE68A', 8) + mgHead(cx + hl, 345, 0, d > 0 ? 1 : -1, '#FDE68A', 8);
-            }
+            h += mgText(cx - hl - 14, 308, '스위치', '#CBD5E1', 12, 'end');
+            if (st.on) h += mgHead(cx - hl, 350, 0, d > 0 ? -1 : 1, MGC.cur, 8) + mgHead(cx + hl, 350, 0, d > 0 ? 1 : -1, MGC.cur, 8);
             // 클립(실에 매단)
             const a = st.on ? st.level * 6 : 0;
             h += `<line x1="505" y1="34" x2="590" y2="34" stroke="#64748B" stroke-width="5"/>`;
@@ -3610,7 +3548,7 @@
                     <line x1="545" y1="36" x2="545" y2="176" stroke="#CBD5E1" stroke-width="1.5"/>
                     <rect x="538" y="176" width="14" height="28" rx="7" fill="none" stroke="#E2E8F0" stroke-width="3"/>
                     <rect x="542" y="182" width="6" height="16" rx="3" fill="none" stroke="#E2E8F0" stroke-width="2"/></g>`;
-            h += mgText(560, 228, '클립', '#CBD5E1', 11, 'start');
+            h += mgText(565, 228, '클립', '#CBD5E1', 12, 'start');
             // 자기장 선
             if (st.on && st.lines) {
                 const angs = [[25, 55, 85], [18, 40, 62, 85], [12, 28, 45, 62, 80, 97]][st.level - 1];
@@ -3625,51 +3563,41 @@
                     h += mgHead(cx + d * 40, cy + o, d, 0, MGC.field, 7);
                 });
             }
-            h += `<rect x="${cx - 13}" y="${cy - 6}" width="26" height="12" rx="3" fill="#64748B" stroke="#CBD5E1"/>` + (st.hand ? '' : mgText(cx, cy + 22, '자기 센서', '#CBD5E1', 10));
             h += body.front;
-            // 극 표시
-            if (st.on) {
-                h += mgPole(cx + hl + 26, cy - R - 16, d > 0 ? 'N' : 'S') + mgPole(cx - hl - 26, cy - R - 16, d > 0 ? 'S' : 'N');
-            }
+            if (st.on) h += mgPole(cx + hl + 28, cy - R - 16, d > 0 ? 'N' : 'S', 15) + mgPole(cx - hl - 28, cy - R - 16, d > 0 ? 'S' : 'N', 15);
             // 오른손 도우미
             if (st.hand) {
                 h += `<ellipse cx="${cx}" cy="${cy}" rx="20" ry="${R + 16}" fill="none" stroke="#FACC15" stroke-width="2" stroke-dasharray="5 4"/>`;
                 h += `<path d="M${cx + 8} ${cy - R - 14} Q${cx + 26} ${cy} ${cx + 8} ${cy + R + 14}" fill="none" stroke="#FACC15" stroke-width="4"/>`;
                 h += mgHead(cx + 8 + 2, d > 0 ? cy + R + 12 : cy - R - 12, -3, d > 0 ? 6 : -6, '#FACC15', 10);
                 h += mgArrow(cx, cy - 2, cx + d * (hl + 70), cy - 2, '#FACC15', 7, 14);
-                const tag = (x, y, t) => `<rect x="${x - t.length * 6.6}" y="${y - 15}" width="${t.length * 13.2}" height="21" rx="5" fill="${MGC.bg}" opacity="0.85"/>` + mgText(x, y, t, '#FDE68A', 12);
-                h += tag(cx, cy + R + 40, '네 손가락 = 전류 방향');
-                h += tag(cx + d * (hl + 40), cy - 18, '엄지 = 자기장(N극) 방향');
+                h += mgTag(cx, cy + R + 44, '네 손가락 = 전류', '#FDE68A', 13);
+                h += mgTag(cx + d * (hl + 62), cy + 38, '엄지 = N극', '#FDE68A', 13);
             }
-            // 나침반
             [[90, cy], [cx, 88], [cx, 318], [150, 92], [450, 92], [455, 300]].forEach(([x, y], i) => {
                 const [bx, by] = field(x, y); h += mgCompass('c' + i, x, y, mgDeg(bx, by));
             });
             const dg = st.drag, [bx, by] = field(dg.x, dg.y);
             h += mgCompass('c-drag', dg.x, dg.y, mgDeg(bx, by), true);
-            h += mgText(16, 26, '북쪽 ↑', MGC.dim, 11, 'start', 'normal');
+            h += mgText(16, 26, '북쪽 ↑', MGC.dim, 12, 'start', 'normal');
             mgPaint(document.getElementById('mg-svg-coil'), h);
 
-            // 조작판
             mgSwitchBtn('mg-c-on', st.on, '스위치');
             [1, 2, 3].forEach(l => mgBtn('mg-c-l' + l, st.level === l));
             mgBtn('mg-c-hand', st.hand, 'amber'); mgBtn('mg-c-lines', st.lines);
             mgBtn('mg-c-pL', st.predict === 'L', 'amber'); mgBtn('mg-c-pR', st.predict === 'R', 'amber');
-            const nSide = d > 0 ? 'R' : 'L', pfb = document.getElementById('mg-c-pfb');
-            if (!st.predict) pfb.innerHTML = '<span class="text-amber-800">먼저 예상을 고른 다음 스위치를 켜 보세요.</span>';
-            else if (!st.on) pfb.innerHTML = '<span class="text-amber-800">예상을 골랐어요. 이제 스위치를 켜서 확인해 보세요!</span>';
-            else pfb.innerHTML = st.predict === nSide
-                ? '<span class="text-emerald-700 font-bold">예상 적중! 오른손 네 손가락을 앞쪽 전류 방향으로 감아쥐면 엄지가 N극 쪽을 가리켜요.</span>'
-                : `<span class="text-red-600 font-bold">예상과 달라요. 실제로는 ${nSide === 'R' ? '오른쪽' : '왼쪽'} 끝이 N극이에요. 「오른손 도우미」를 켜서 확인해 보세요.</span>`;
-            const lv = ['', '약함', '보통', '강함'][st.level];
-            document.getElementById('mg-c-sensor-bar').style.width = st.on ? `${st.level / 3 * 100}%` : '0%';
-            document.getElementById('mg-c-sensor').textContent = st.on ? `${lv} ${d > 0 ? '→' : '←'}` : '0';
-            document.getElementById('mg-c-obs').innerHTML = !st.on
-                ? '전류가 흐르지 않으면 코일 주위에 자기장이 없어서 나침반이 모두 지구 자기장 방향(위쪽)을 가리켜요.'
-                : `코일 주위의 자기장 모양이 <strong>막대자석과 비슷</strong>해요. 지금은 <strong>${d > 0 ? '오른쪽' : '왼쪽'} 끝이 N극</strong>이에요. 전류 방향을 바꾸면 나침반과 극이 모두 반대가 되고, 전류를 세게 하면 클립이 더 많이 끌려오고 자기장 선이 촘촘해져요.`;
+            const nSide = d > 0 ? 'R' : 'L', side = nSide === 'R' ? '오른쪽' : '왼쪽';
+            let say;
+            if (!st.on) say = st.predict ? '스위치를 켜서 예상을 확인해 보세요! 👉' : '⚪ 전류가 없으면 나침반은 모두 <b>북쪽(위)</b>을 가리켜요.';
+            else {
+                const strong = ['', '약한', '보통', '강한'][st.level];
+                say = `🧲 코일이 <b>막대자석처럼</b> 변했어요! <b>${side} 끝이 N극</b>이에요.<br>${'🔋'.repeat(st.level)} 전류 ${MG_LV[st.level]} → ${strong} 자기장 (클립이 ${['', '조금', '꽤', '많이'][st.level]} 끌려와요)`;
+                if (st.predict) say = (st.predict === nSide ? '⭕ <b>예상 적중!</b> ' : '❌ <b>예상과 달라요.</b> ✋오른손을 켜 보세요. ') + '<br>' + say;
+            }
+            document.getElementById('mg-c-obs').innerHTML = say;
         }
 
-        // 사고력: 두 코일
+        // 도전: 두 코일
         function mgTwoSet(d) { MG.two.d2 = d; MG.two.checked = false; mgTwo(); }
         function mgTwoCheck() { MG.two.checked = true; mgTwo(); }
         function mgTwo() {
@@ -3677,16 +3605,16 @@
             let h = '';
             const A = mgCoilBody(190, cy, 80, 40, 7, dA, true), B = mgCoilBody(450, cy, 80, 40, 7, dB, true);
             h += A.back + A.front + B.back + B.front;
-            h += mgText(190, 190, '코일 (가)', MGC.ink, 13) + mgText(450, 190, '코일 (나)', MGC.ink, 13);
+            h += mgText(190, 190, '코일 (가)', MGC.ink, 14) + mgText(450, 190, '코일 (나)', MGC.ink, 14);
             if (st.checked) {
                 const aR = dA > 0 ? 'N' : 'S', aL = aR === 'N' ? 'S' : 'N', bR = dB > 0 ? 'N' : 'S', bL = bR === 'N' ? 'S' : 'N';
                 h += mgPole(88, cy, aL, 12) + mgPole(292, cy, aR, 12) + mgPole(348, cy, bL, 12) + mgPole(552, cy, bR, 12);
                 const attract = aR !== bL;
-                h += attract ? mgArrow(300, 40, 330, 40, '#34D399', 3, 8) + mgArrow(340, 40, 310, 40, '#34D399', 3, 8) + mgText(320, 26, '당김', '#34D399', 12)
-                    : mgArrow(310, 40, 282, 40, '#F87171', 3, 8) + mgArrow(330, 40, 358, 40, '#F87171', 3, 8) + mgText(320, 26, '밂', '#F87171', 12);
+                h += attract ? mgArrow(300, 40, 330, 40, '#34D399', 3, 8) + mgArrow(340, 40, 310, 40, '#34D399', 3, 8) + mgText(320, 26, '당김', '#34D399', 13)
+                    : mgArrow(310, 40, 282, 40, '#F87171', 3, 8) + mgArrow(330, 40, 358, 40, '#F87171', 3, 8) + mgText(320, 26, '밂', '#F87171', 13);
                 document.getElementById('mg-two-fb').innerHTML = attract
-                    ? '<span class="text-emerald-700 font-bold">성공! 코일 (가)의 오른쪽이 S극이므로 (나)의 왼쪽이 N극이 되어야 해요. 그러려면 (나)에도 (가)와 같은 방향으로 전류가 흘러야 해요.</span>'
-                    : '<span class="text-red-600 font-bold">서로 밀어 내요. 마주 보는 두 끝이 같은 극이에요. (가)의 오른쪽 극을 먼저 찾아보세요.</span>';
+                    ? '<span class="text-emerald-700 font-bold">성공! (가)의 오른쪽 S극과 (나)의 왼쪽 N극이 마주 봐요.</span>'
+                    : '<span class="text-red-600 font-bold">서로 밀어 내요. 마주 보는 두 끝이 같은 극이에요.</span>';
             } else document.getElementById('mg-two-fb').textContent = '';
             document.getElementById('mg-svg-two').innerHTML = h;
             mgBtn('mg-two-1', st.d2 === 1, 'amber'); mgBtn('mg-two-m1', st.d2 === -1, 'amber');
@@ -3695,192 +3623,242 @@
         // ---------- ② 그네형 코일 ----------
         function mgSwingSet(k) {
             const st = MG.swing;
-            let step = '';
-            if (k === 'on') { st.on = !st.on; step = '과정 2'; }
-            else if (k === 'face') { st.face = st.face === 'N' ? 'S' : 'N'; step = '과정 3'; }
-            else if (k === 'dir') { st.dir *= -1; step = '과정 4'; }
-            else if (k === 'level') { st.level = st.level % 3 + 1; step = '과정 5'; }
-            if (st.on) {
-                const coilFace = st.dir > 0 ? 'N' : 'S', attract = coilFace !== st.face;
-                st.rows.push({ step, face: st.face, coilFace, level: ['', '약하게', '보통', '세게'][st.level], move: attract ? '자석 쪽으로 끌려감' : '자석에서 밀려남' });
-            }
+            if (k === 'on') st.on = !st.on;
+            else if (k === 'face') st.face = st.face === 'N' ? 'S' : 'N';
+            else if (k === 'dir') st.dir *= -1;
+            else if (k[0] === 'l') st.level = +k.slice(1);
             mgSwing();
         }
-        function mgSwingClear() { MG.swing.rows = []; mgSwing(); }
         function mgSwing() {
             const st = MG.swing, coilFace = st.dir > 0 ? 'N' : 'S', attract = coilFace !== st.face;
             const a = st.on ? (attract ? -1 : 1) * st.level * 7 : 0;
             let h = '';
-            // 스탠드
-            h += `<path d="M60 410 H340 M80 410 V40 H340" fill="none" stroke="#64748B" stroke-width="6"/>`;
-            // 전선
-            h += `<path d="M170 360 V52 H270 V40" fill="none" stroke="#F87171" stroke-width="2.5"/><path d="M196 360 V62 H310 V40" fill="none" stroke="#94A3B8" stroke-width="2.5"/>`;
-            h += `<rect x="120" y="356" width="130" height="46" rx="8" fill="#1E293B" stroke="#475569" stroke-width="2"/>` + mgText(185, 384, '전원 장치', '#CBD5E1', 12);
-            h += `<circle cx="232" cy="370" r="5" fill="${st.on ? '#22C55E' : '#475569'}"/>`;
-            // 그네형 코일 (회전 그룹)
+            h += `<path d="M60 414 H340 M80 414 V40 H340" fill="none" stroke="#64748B" stroke-width="6"/>`;
+            const bat = mgBattery(185, 386, st.level, st.dir > 0);
+            h += `<path d="M${bat.left} 386 V364 H170 V52 H270 V40" fill="none" stroke="#F87171" stroke-width="2.5"/><path d="M${bat.right} 386 V364 H196 V62 H310 V40" fill="none" stroke="#94A3B8" stroke-width="2.5"/>`;
+            h += bat.svg;
             const prevA = MG.prev.swing === undefined || MG.noAnim ? a : MG.prev.swing; MG.prev.swing = a;
             const body = mgCoilBody(290, 230, 26, 50, 5, st.dir, st.on);
             let g = `<line x1="270" y1="40" x2="270" y2="181" stroke="#CBD5E1" stroke-width="2"/><line x1="310" y1="40" x2="310" y2="181" stroke="#CBD5E1" stroke-width="2"/>`;
             g += body.back + body.front;
             if (st.on) {
-                g += mgPole(334, 230, coilFace, 12) + mgPole(246, 230, coilFace === 'N' ? 'S' : 'N', 12);
-                g += attract ? mgArrow(290, 300, 290 + 22 + st.level * 14, 300, '#34D399', 4, 10) : mgArrow(290, 300, 290 - 22 - st.level * 14, 300, '#F87171', 4, 10);
+                g += mgPole(336, 230, coilFace, 14) + mgPole(244, 230, coilFace === 'N' ? 'S' : 'N', 14);
+                g += attract ? mgArrow(290, 300, 290 + 22 + st.level * 16, 300, MGC.force, 5, 12) : mgArrow(290, 300, 290 - 22 - st.level * 16, 300, '#F87171', 5, 12);
             }
             h += `<g style="transform-origin: 290px 40px; transform: rotate(${prevA}deg); transition: transform .8s cubic-bezier(.34,1.56,.64,1)" data-to="rotate(${a}deg)">${g}</g>`;
-            // 자석 + 책 고정대
             const other = st.face === 'N' ? 'S' : 'N';
-            h += `<path d="M500 150 V410 M500 410 H600" fill="none" stroke="#78716C" stroke-width="10"/>` + mgText(560, 400, '책 고정대', '#A8A29E', 11);
+            h += `<path d="M500 150 V414 M500 414 H600" fill="none" stroke="#78716C" stroke-width="10"/>`;
             h += `<rect x="440" y="190" width="30" height="80" rx="6" fill="${st.face === 'N' ? MGC.N : MGC.S}"/><rect x="470" y="190" width="25" height="80" rx="6" fill="${other === 'N' ? MGC.N : MGC.S}"/>`;
-            h += mgText(455, 236, st.face, '#fff', 18, 'middle', '800') + mgText(482, 236, other, '#fff', 14, 'middle', '800');
-            h += mgText(467, 176, '네오디뮴 자석', '#CBD5E1', 11);
-            // 상태 글
-            h += mgText(20, 26, st.on ? `자석의 코일 쪽 면: ${st.face}극 · 코일의 자석 쪽 극: ${coilFace}극 → ${attract ? '다른 극끼리: 당김' : '같은 극끼리: 밂'}` : '스위치를 누르면 코일에 전류가 흘러요', st.on ? (attract ? '#6EE7B7' : '#FCA5A5') : MGC.dim, 13, 'start');
+            h += mgText(455, 236, st.face, '#fff', 20, 'middle', '800') + mgText(482, 236, other, '#fff', 14, 'middle', '800');
+            h += mgText(467, 176, '자석', '#CBD5E1', 13);
+            if (st.on) h += mgTag(320, 36, attract ? `${coilFace} ↔ ${st.face}  다른 극 → 끌어당김` : `${coilFace} ↔ ${st.face}  같은 극 → 밀어 냄`, attract ? '#6EE7B7' : '#FCA5A5', 15);
             mgPaint(document.getElementById('mg-svg-swing'), h);
 
-            mgSwitchBtn('mg-s-on', st.on, '과정 2: 스위치');
-            document.getElementById('mg-s-level').textContent = `과정 5: 전류 세기 바꾸기 (지금: ${['', '약하게', '보통', '세게'][st.level]})`;
-            document.getElementById('mg-s-obs').innerHTML = !st.on ? '스위치를 누르기 전에는 코일에 극이 없어서 아무 힘도 받지 않아요.'
-                : `코일의 자석 쪽 끝이 <strong>${coilFace}극</strong>, 자석의 코일 쪽 면이 <strong>${st.face}극</strong>이라 ${attract ? '<strong>다른 극끼리 끌어당겨</strong> 코일이 자석 쪽으로 움직여요.' : '<strong>같은 극끼리 밀어 내</strong> 코일이 자석에서 멀어져요.'} 전류가 셀수록 더 크게 움직여요.`;
-            const tb = document.getElementById('mg-s-table');
-            tb.innerHTML = st.rows.length ? st.rows.map((r, i) => `<tr><td class="px-2 py-1.5 text-slate-500 font-bold">${i + 1}</td><td class="px-2 py-1.5">${r.step}</td><td class="px-2 py-1.5 font-bold ${r.face === 'N' ? 'text-red-600' : 'text-blue-600'}">${r.face}극</td><td class="px-2 py-1.5 font-bold ${r.coilFace === 'N' ? 'text-red-600' : 'text-blue-600'}">${r.coilFace}극</td><td class="px-2 py-1.5">${r.level}</td><td class="px-2 py-1.5 font-bold ${r.move.includes('끌려') ? 'text-emerald-700' : 'text-red-600'}">${r.move}</td></tr>`).join('')
-                : '<tr><td colspan="6" class="py-6 text-slate-400">스위치를 켜고 과정 3~5를 눌러 보면 자동으로 기록돼요.</td></tr>';
+            mgSwitchBtn('mg-s-on', st.on, '스위치');
+            [1, 2, 3].forEach(l => mgBtn('mg-s-l' + l, st.level === l));
+            document.getElementById('mg-s-obs').innerHTML = !st.on ? '⚪ 전류가 없으면 코일은 그냥 매달려 있어요.'
+                : `${attract ? '➡️ 코일이 자석 쪽으로 <b>끌려가요</b>.' : '⬅️ 코일이 자석에서 <b>밀려나요</b>.'}<br>${'🔋'.repeat(st.level)} 전류가 ${MG_LV[st.level]} → 코일이 <b>${['', '조금', '보통으로', '크게'][st.level]}</b> 움직여요.`;
         }
 
-        function mgFoilSet(k) { if (k === 'on') MG.foil.on = !MG.foil.on; else MG.foil.dir *= -1; mgFoil(); }
-        function mgFoil() {
-            const st = MG.foil, bend = st.on ? (st.dir > 0 ? -46 : 46) : 0;
-            let h = '';
-            h += `<rect x="140" y="22" width="60" height="150" rx="6" fill="${MGC.S}" opacity="0.9"/>`;
-            h += `<rect x="16" y="108" width="26" height="30" fill="#78716C"/><rect x="278" y="108" width="26" height="30" fill="#78716C"/>`;
-            h += `<path d="M30 108 Q160 ${108 + bend} 290 108" fill="none" stroke="#E5E7EB" stroke-width="6" stroke-linecap="round"/>`;
-            h += `<rect x="128" y="30" width="60" height="150" rx="6" fill="${MGC.N}" opacity="0.55"/>`;
-            h += mgText(158, 58, 'N극', '#fff', 12) + mgText(158, 72, '(앞쪽)', '#fff', 10, 'middle', 'normal') + mgText(212, 40, 'S극(뒤쪽)', '#93C5FD', 10, 'start');
-            if (st.on) {
-                h += st.dir > 0 ? mgArrow(40, 160, 110, 160, '#FDE68A', 3, 8) : mgArrow(110, 160, 40, 160, '#FDE68A', 3, 8);
-                h += mgText(75, 185, '전류', '#FDE68A', 11);
-                h += mgText(250, 70, st.dir > 0 ? '위로 휨' : '아래로 휨', '#6EE7B7', 12);
-            } else h += mgText(250, 70, '전류 없음', MGC.dim, 12);
-            document.getElementById('mg-svg-foil').innerHTML = h;
-            mgSwitchBtn('mg-f-on', st.on, '전류');
-        }
-
-        // ---------- ③ 전동기 ----------
+        // ---------- ③ 전동기 (비스듬히 본 모형) ----------
+        const MOT = { cx: 330, cy: 190, r: 82, L: 85, kx: -0.38, ky: 0.26, cz: 150, cr: 17 };
+        const mgP = (x, y, z) => [MOT.cx + x + MOT.kx * z, MOT.cy - y + MOT.ky * z];
+        const mgPt = a => `${a[0].toFixed(1)},${a[1].toFixed(1)}`;
         function mgMotorSet(k) {
             const st = MG.motor;
             if (k === 'on') st.on = !st.on;
+            else if (k === 'run') st.run = !st.run;
             else if (k === 'slow') st.slow = !st.slow;
             else if (k === 'comm') st.comm = !st.comm;
+            else if (k === 'p') st.p *= -1;
+            else if (k === 'm') st.m *= -1;
+            else if (k === 'showB' || k === 'showI' || k === 'showF') st[k] = document.getElementById('mg-m-' + k).checked;
             else if (k[0] === 'i') st.I = +k.slice(1);
             else if (k[0] === 'b') st.B = +k.slice(1);
             mgMotorUI();
         }
-        function mgMotorBuild() {
-            const svg = document.getElementById('mg-svg-motor');
-            let h = '';
-            h += `<g id="mg-m-flines"></g>`;
-            h += `<rect x="40" y="120" width="110" height="200" rx="10" fill="#475569"/><rect x="110" y="120" width="40" height="200" rx="6" fill="${MGC.N}"/>` + mgText(130, 228, 'N', '#fff', 26, 'middle', '800');
-            h += `<rect x="490" y="120" width="110" height="200" rx="10" fill="#475569"/><rect x="490" y="120" width="40" height="200" rx="6" fill="${MGC.S}"/>` + mgText(510, 228, 'S', '#fff', 26, 'middle', '800');
-            h += `<text id="mg-m-mlabel" x="320" y="374" fill="${MGC.dim}" font-size="12" text-anchor="middle"></text>`;
-            // 회전자 (코일)
-            let stripes = '';
-            for (let x = -104; x <= 104; x += 13) stripes += `<line x1="${320 + x}" y1="200" x2="${320 + x + 4}" y2="240" stroke="${MGC.copper}" stroke-width="4"/>`;
-            h += `<g id="mg-rotor"><rect x="200" y="198" width="240" height="44" rx="12" fill="#334155" stroke="${MGC.copperDark}" stroke-width="3"/>${stripes}
-                    <path d="M302 220 A18 18 0 0 1 338 220 Z" fill="#F87171"/><path d="M338 220 A18 18 0 0 1 302 220 Z" fill="#60A5FA"/>
-                    <line x1="302" y1="220" x2="338" y2="220" stroke="${MGC.bg}" stroke-width="3"/></g>`;
-            h += `<rect x="286" y="214" width="10" height="12" fill="#A8A29E"/><rect x="344" y="214" width="10" height="12" fill="#A8A29E"/><circle cx="320" cy="220" r="5" fill="#E2E8F0"/>`;
-            h += `<g id="mg-rN"></g><g id="mg-rS"></g><g id="mg-fN"></g><g id="mg-fS"></g>`;
-            h += `<text id="mg-m-flash" x="320" y="400" fill="#FACC15" font-size="14" font-weight="bold" text-anchor="middle"></text>`;
-            h += `<text id="mg-m-state" x="20" y="30" fill="${MGC.ink}" font-size="13" font-weight="bold"></text>`;
-            h += mgText(320, 426, '가운데 반원 = 정류자 · 양옆 회색 = 브러시 (전류가 들어오는 곳)', MGC.dim, 11, 'middle', 'normal');
-            svg.innerHTML = h;
-            MG.motor.built = true;
-        }
         function mgMotorUI() {
             const st = MG.motor;
-            if (!st.built) mgMotorBuild();
             mgSwitchBtn('mg-m-on', st.on, '전원');
+            const run = document.getElementById('mg-m-run');
+            run.textContent = st.run ? '⏸ 멈춰서 보기' : '▶ 다시 움직이기';
+            mgSel('mg-m-run', st.run ? '' : 'pick');
             mgBtn('mg-m-slow', st.slow, 'amber');
             [1, 2, 3].forEach(l => mgBtn('mg-m-i' + l, st.I === l));
             [1, 2].forEach(l => mgBtn('mg-m-b' + l, st.B === l));
-            mgBtn('mg-m-comm', st.comm);
-            document.getElementById('mg-m-comm').textContent = `전류 방향 바꾸기 장치 (정류자): ${st.comm ? '켜짐' : '꺼짐'}`;
-            let fl = '';
-            for (let i = 0; i < 5; i++) {
-                const y = 140 + i * 40;
-                if (Math.abs(y - 220) < 30) continue;
-                fl += `<line x1="160" y1="${y}" x2="480" y2="${y}" stroke="${MGC.field}" stroke-width="${st.B === 2 ? 2.5 : 1.5}" opacity="${st.B === 2 ? 0.55 : 0.3}" stroke-dasharray="6 6"/>` + `<g opacity="${st.B === 2 ? 0.7 : 0.4}">${mgHead(470, y, 1, 0, MGC.field, 7)}</g>`;
-            }
-            document.getElementById('mg-m-flines').innerHTML = fl;
-            document.getElementById('mg-m-mlabel').textContent = st.B === 2 ? '센 자석 (자기장 선이 촘촘해요)' : '보통 자석';
-            mgMotorDraw();
+            ['showB', 'showI', 'showF'].forEach(k => { document.getElementById('mg-m-' + k).checked = st[k]; });
+            document.getElementById('mg-m-comm').textContent = st.comm ? '정류자 있음 → 없애 보기' : '정류자 없음 → 다시 달기';
+            mgSel('mg-m-comm', st.comm ? '' : 'pick');
+            mgMotorCurrent();
+            mgMotorDraw(); mgMotorObs();
+        }
+        // 코일 쪽 도선 1의 전류 방향 (z축 방향 +1 / -1, 0 = 전류 없음)
+        function mgMotorCurrent() {
+            const st = MG.motor, c = Math.cos(st.th);
+            let s;
+            if (!st.on) s = 0;
+            else if (!st.comm) s = -st.p;
+            else s = Math.abs(c) < 0.02 ? (st.s1 || -st.p) : -st.p * Math.sign(c);
+            if (st.on && st.comm && st.s1 && s && s !== st.s1) st.flash = 1.0;
+            st.s1 = s;
         }
         function mgMotorStep(dt) {
-            const st = MG.motor, k = 1.9, c = 0.6;
+            const st = MG.motor;
             for (let i = 0; i < 4; i++) {
-                const h = dt / 4, sn = Math.sin(st.th);
-                if (st.on && st.comm && Math.abs(sn) > 1e-3) {
-                    const ns = -Math.sign(sn);
-                    if (ns !== st.s) { st.s = ns; st.flash = 0.9; }
-                }
-                if (st.on && st.comm && Math.abs(st.w) < 0.3 && Math.abs(sn) < 0.08) st.th += 0.15;
-                const tau = st.on ? -st.s * k * st.I * st.B * Math.sin(st.th) : 0;
-                st.w += (tau - c * st.w) * h;
+                const h = dt / 4;
+                mgMotorCurrent();
+                if (st.on && st.comm && Math.abs(st.w) < 0.3 && Math.abs(Math.cos(st.th)) < 0.08) st.th += 0.12 * (-st.m * st.p || 1);
+                const tau = st.on ? 2.2 * st.m * st.s1 * st.I * st.B * Math.cos(st.th) : 0;
+                st.w += (tau - 0.6 * st.w) * h;
                 st.th += st.w * h;
             }
             st.th = ((st.th % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
             st.wAvg += (Math.abs(st.w) - st.wAvg) * Math.min(1, dt * 1.5);
         }
+        function mgMotorSpeedWord() {
+            const w = MG.motor.wAvg;
+            if (w < 0.3) return ['🛑', '멈춤'];
+            if (w < 3.5) return ['🐢', '천천히'];
+            if (w < 8) return ['🚶', '보통 빠르기'];
+            if (w < 12) return ['🏃', '빠르게'];
+            return ['🚀', '아주 빠르게'];
+        }
         function mgMotorDraw() {
-            const st = MG.motor, C = 320, Cy = 220, ux = Math.cos(st.th), uy = -Math.sin(st.th);
-            document.getElementById('mg-rotor').setAttribute('transform', `rotate(${(-st.th * 180 / Math.PI).toFixed(2)} ${C} ${Cy})`);
-            const Nx = C + st.s * 108 * ux, Ny = Cy + st.s * 108 * uy, Sx = C - st.s * 108 * ux, Sy = Cy - st.s * 108 * uy;
-            const rN = document.getElementById('mg-rN'), rS = document.getElementById('mg-rS'), fN = document.getElementById('mg-fN'), fS = document.getElementById('mg-fS');
-            if (st.on) {
-                rN.innerHTML = mgPole(Nx, Ny, 'N', 13); rS.innerHTML = mgPole(Sx, Sy, 'S', 13);
-                const tag = (x, y, pole) => {
-                    if (Math.abs(x - C) < 30) return '';
-                    const right = x > C, magnet = right ? 'S' : 'N', pull = pole !== magnet;
-                    const ox = x + (right ? 1 : -1) * 0, oy = y + (y < Cy ? -26 : 34);
-                    return mgText(ox, oy, pull ? '당김' : '밂', pull ? '#6EE7B7' : '#FCA5A5', 13);
-                };
-                fN.innerHTML = tag(Nx, Ny, 'N'); fS.innerHTML = tag(Sx, Sy, 'S');
-            } else { rN.innerHTML = rS.innerHTML = fN.innerHTML = fS.innerHTML = ''; }
-            document.getElementById('mg-m-flash').textContent = st.flash > 0 ? '⚡ 전류 방향이 바뀌어 코일의 N극과 S극이 바뀌었어요!' : '';
-            document.getElementById('mg-m-state').textContent = st.on ? `코일 전류: ${st.s > 0 ? '정방향' : '역방향'}` : '전원 OFF: 코일에 극이 없어요';
-            const pct = Math.min(100, Math.round(st.wAvg / 12.2 * 100));
-            document.getElementById('mg-m-speed-bar').style.width = pct + '%';
-            document.getElementById('mg-m-speed').textContent = pct + '%';
+            const st = MG.motor, { r, L, cz, cr } = MOT, th = st.th, c = Math.cos(th), s = Math.sin(th);
+            const on = st.on && st.s1 !== 0, lv = st.B;
+            let h = '';
+            // 자석 (상자 모양)
+            const box = (x0, x1, pole) => {
+                const y0 = -100, y1 = 100, z0 = -85, z1 = 85, col = pole === 'N' ? MGC.N : MGC.S, dark = pole === 'N' ? '#B91C1C' : '#1D4ED8', top = pole === 'N' ? '#FCA5A5' : '#93C5FD';
+                const f = [mgP(x0, y0, z1), mgP(x1, y0, z1), mgP(x1, y1, z1), mgP(x0, y1, z1)];
+                const t = [mgP(x0, y1, z1), mgP(x1, y1, z1), mgP(x1, y1, z0), mgP(x0, y1, z0)];
+                const sd = [mgP(x1, y0, z1), mgP(x1, y0, z0), mgP(x1, y1, z0), mgP(x1, y1, z1)];
+                const [lx, ly] = mgP((x0 + x1) / 2, 0, z1);
+                return `<polygon points="${t.map(mgPt).join(' ')}" fill="${top}"/><polygon points="${sd.map(mgPt).join(' ')}" fill="${dark}"/><polygon points="${f.map(mgPt).join(' ')}" fill="${col}"/>` + mgText(lx, ly + 14, pole, '#fff', 40, 'middle', '800');
+            };
+            const leftPole = st.m > 0 ? 'N' : 'S', rightPole = st.m > 0 ? 'S' : 'N';
+            h += box(-245, -168, leftPole);
+            if (lv === 2) h += mgText(330, 22, '센 자석', '#FDE68A', 14);
+            // 자기장 화살표 (자석 사이)
+            if (st.showB) {
+                [-55, 0, 55].forEach(y => [-55, 55].forEach(z => {
+                    const a = mgP(-166, y, z), b = mgP(166, y, z), h1 = mgP(-122 * st.m, y, z), h2 = mgP(128 * st.m, y, z);
+                    h += `<g opacity="${lv === 2 ? 0.95 : 0.6}"><line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${MGC.field}" stroke-width="${lv === 2 ? 3.5 : 2}"/>${mgHead(h1[0], h1[1], st.m, 0, MGC.field, 9)}${mgHead(h2[0], h2[1], st.m, 0, MGC.field, 9)}</g>`;
+                }));
+            }
+            // 축
+            const ax0 = mgP(0, 0, -L - 25), ax1 = mgP(0, 0, cz + 30);
+            h += `<line x1="${ax0[0]}" y1="${ax0[1]}" x2="${ax1[0]}" y2="${ax1[1]}" stroke="#64748B" stroke-width="6" stroke-linecap="round"/>`;
+            // 코일 (사각형 고리)
+            const s1 = [r * c, r * s], s2 = [-r * c, -r * s];
+            const A1 = mgP(s1[0], s1[1], -L), B1 = mgP(s1[0], s1[1], L), A2 = mgP(s2[0], s2[1], -L), B2 = mgP(s2[0], s2[1], L);
+            const C1 = mgP(cr * c, cr * s, cz), C2 = mgP(-cr * c, -cr * s, cz);
+            const wire = (p, q, w = 7) => `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${MGC.copper}" stroke-width="${w}" stroke-linecap="round"/>`;
+            h += `<polygon points="${[A1, B1, B2, A2].map(mgPt).join(' ')}" fill="#F59E0B" opacity="0.13"/>`;
+            h += wire(A1, A2) + wire(A1, B1) + wire(A2, B2);
+            // 전류 화살표 (코일의 긴 두 도선)
+            const zDir = (pt, sgn, z) => { const a = mgP(pt[0], pt[1], z - 26 * sgn), b = mgP(pt[0], pt[1], z + 26 * sgn); return mgArrow(a[0], a[1], b[0], b[1], MGC.cur, 4, 10); };
+            if (on && st.showI) h += zDir(s1, st.s1, -35) + zDir(s2, -st.s1, -35);
+            // 힘 화살표 (위·아래)
+            if (on && st.showF) {
+                const len = 22 + 10 * st.I * st.B;
+                [[s1, st.m * st.s1], [s2, -st.m * st.s1]].forEach(([pt, f]) => {
+                    const a = mgP(pt[0], pt[1], 30), b = [a[0], a[1] - f * len];
+                    h += mgArrow(a[0], a[1], b[0], b[1], MGC.force, 6, 13);
+                });
+            }
+            h += box(168, 245, rightPole);
+            h += wire(B1, C1, 4) + wire(B2, C2, 4);
+            // 정류자 (반으로 나뉜 고리)
+            const [kx, ky] = mgP(0, 0, cz);
+            const arc = (a0, a1, col) => {
+                const p0 = [kx + cr * Math.cos(a0), ky - cr * Math.sin(a0)], p1 = [kx + cr * Math.cos(a1), ky - cr * Math.sin(a1)];
+                return `<path d="M${mgPt(p0)} A${cr} ${cr} 0 0 0 ${mgPt(p1)}" fill="none" stroke="${col}" stroke-width="9"/>`;
+            };
+            if (st.comm) h += arc(th - 1.35, th + 1.35, '#FBBF24') + arc(th + Math.PI - 1.35, th + Math.PI + 1.35, '#D97706');
+            else h += `<circle cx="${kx}" cy="${ky}" r="${cr}" fill="none" stroke="#FBBF24" stroke-width="9"/>`;
+            // 브러시와 전지
+            const bL = [kx - cr - 9, ky], bR = [kx + cr + 9, ky];
+            h += `<rect x="${bL[0] - 7}" y="${bL[1] - 8}" width="10" height="16" fill="#A8A29E"/><rect x="${bR[0] - 3}" y="${bR[1] - 8}" width="10" height="16" fill="#A8A29E"/>`;
+            const bat = mgBattery(kx, 404, st.I, st.p < 0);
+            h += `<path d="M${bL[0] - 7} ${bL[1]} H${bat.left - 10} V404 H${bat.left}" fill="none" stroke="${st.on ? '#CBD5E1' : '#64748B'}" stroke-width="3"/>`;
+            h += `<path d="M${bR[0] + 7} ${bR[1]} H${bat.right + 10} V404 H${bat.right}" fill="none" stroke="${st.on ? '#CBD5E1' : '#64748B'}" stroke-width="3"/>`;
+            h += bat.svg;
+            if (!st.on) h += mgText(kx, 380, '전원 꺼짐', MGC.dim, 12);
+            if (on && st.showI) {
+                const inR = st.p > 0;
+                h += mgHead(bR[0] + 20, ky, inR ? -1 : 1, 0, MGC.cur, 8) + mgHead(bL[0] - 20, ky, inR ? -1 : 1, 0, MGC.cur, 8);
+            }
+            // 회전 방향 표시
+            if (st.wAvg > 0.3) {
+                const dirCCW = st.w > 0, R0 = 36, [ox, oy] = mgP(0, 0, cz + 30);
+                const a0 = dirCCW ? -0.3 : 0.3, a1 = dirCCW ? 2.0 : -2.0;
+                const p0 = [ox + R0 * Math.cos(a0), oy - R0 * Math.sin(a0)], p1 = [ox + R0 * Math.cos(a1), oy - R0 * Math.sin(a1)];
+                h += `<path d="M${mgPt(p0)} A${R0} ${R0} 0 0 ${dirCCW ? 0 : 1} ${mgPt(p1)}" fill="none" stroke="#E2E8F0" stroke-width="3" stroke-dasharray="5 4"/>`;
+                h += mgHead(p1[0], p1[1], dirCCW ? -Math.sin(a1) : Math.sin(a1), dirCCW ? -Math.cos(a1) : Math.cos(a1), '#E2E8F0', 9);
+            }
+            // 빠르기 (그림 + 말)
+            const [ic, wd] = st.on || st.wAvg > 0.3 ? mgMotorSpeedWord() : ['🛑', '멈춤'];
+            h += `<rect x="474" y="362" width="152" height="56" rx="12" fill="#1E293B" stroke="#334155"/>`;
+            h += `<text x="498" y="400" font-size="26" text-anchor="middle">${ic}</text>` + mgText(522, 386, '회전 빠르기', MGC.dim, 11, 'start', 'normal') + mgText(522, 406, wd, MGC.ink, 15, 'start');
+            if (st.flash > 0) h += mgTag(330, 60, '⚡ 정류자가 전류 방향을 바꿨어요!', '#FDE047', 14);
+            if (!st.run) h += mgTag(530, 42, '⏸ 멈춤 · 코일을 끌어 보세요', '#FDE68A', 12);
+            // 끌기용 투명 영역
+            h += `<circle cx="${MOT.cx}" cy="${MOT.cy}" r="120" fill="transparent" data-rot="1" style="cursor:${st.run ? 'default' : 'grab'}"/>`;
+            document.getElementById('mg-svg-motor').innerHTML = h;
         }
         function mgMotorObs() {
             const st = MG.motor, obs = document.getElementById('mg-m-obs');
-            if (!st.on) { obs.innerHTML = st.wAvg > 0.3 ? '전원을 끄자 코일이 힘을 받지 못해 점점 느려져요.' : '전원을 켜면 코일에 전류가 흘러 코일이 자석처럼 N극과 S극을 가져요.'; return; }
-            if (!st.comm) { obs.innerHTML = '정류자를 끄면 전류 방향이 바뀌지 않아요. 코일이 몇 번 흔들리다가 <strong>코일의 N극이 자석의 S극 쪽을 향한 채 멈춰요.</strong> 계속 돌려면 전류 방향이 주기적으로 바뀌어야 해요.'; return; }
-            obs.innerHTML = `코일과 자석의 <strong>다른 극은 당기고 같은 극은 밀어</strong> 코일이 돌아요. 코일이 자석과 나란해지는 순간 전류 방향이 바뀌어 극이 바뀌므로 같은 방향으로 계속 돌아요. 지금 빠르기: 전류 <strong>${['', '약하게', '보통', '세게'][st.I]}</strong> · <strong>${st.B === 2 ? '센 자석' : '보통 자석'}</strong>`;
+            if (!st.on) { obs.innerHTML = st.wAvg > 0.3 ? '⚪ 전원을 끄자 힘을 받지 못해 점점 느려져요.' : '⚪ 전원을 켜면 코일에 전류가 흘러요.'; return; }
+            const c = Math.cos(st.th), leftF = (c < 0 ? 1 : -1) * st.m * st.s1;
+            const sides = Math.abs(c) < 0.15 ? '코일이 <b>세로로 서는 순간</b>이에요. 힘이 코일을 돌리지 못해요.'
+                : `왼쪽 도선은 <b>${leftF > 0 ? '⬆ 위로' : '⬇ 아래로'}</b>, 오른쪽 도선은 <b>${leftF > 0 ? '⬇ 아래로' : '⬆ 위로'}</b> 힘을 받아요.`;
+            if (!st.comm) { obs.innerHTML = `${sides}<br>정류자가 없으면 반 바퀴마다 힘이 거꾸로 돌려서 코일이 <b>흔들리다 멈춰요</b>.`; return; }
+            const [ic, wd] = mgMotorSpeedWord();
+            obs.innerHTML = `${sides}<br>${ic} 그래서 코일이 <b>${st.w > 0 ? '시계 반대 방향' : '시계 방향'}</b>으로 ${wd === '멈춤' ? '돌기 시작해요' : wd + ' 돌아요'}.`;
+        }
+        function mgMotorDrag() {
+            const svg = document.getElementById('mg-svg-motor');
+            let on = false;
+            const set = e => {
+                const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+                const q = p.matrixTransform(svg.getScreenCTM().inverse());
+                MG.motor.th = Math.atan2(-(q.y - MOT.cy), q.x - MOT.cx);
+                MG.motor.w = 0; MG.motor.wAvg = 0;
+                mgMotorCurrent(); mgMotorDraw(); mgMotorObs();
+            };
+            svg.addEventListener('pointerdown', e => {
+                if (!e.target.closest('[data-rot]')) return;
+                if (MG.motor.run) { MG.motor.run = false; mgMotorUI(); }
+                on = true; svg.setPointerCapture(e.pointerId); e.preventDefault(); set(e);
+            });
+            svg.addEventListener('pointermove', e => { if (on) set(e); });
+            ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => svg.addEventListener(t, () => { on = false; }));
         }
 
         // 순서 맞추기
         const MG_ORDER = [
-            { k: 'A', t: '코일에 전류가 흘러 코일에 N극과 S극이 생긴다.' },
-            { k: 'B', t: '자석과 코일의 같은 극끼리는 밀고 다른 극끼리는 당겨 코일이 돈다.' },
-            { k: 'C', t: '코일이 자석과 나란해지는 순간, 코일에 흐르는 전류의 방향이 바뀐다.' },
-            { k: 'D', t: '코일의 N극과 S극이 바뀌어 다시 힘을 받아 같은 방향으로 계속 돈다.' }
+            { k: 'A', t: '코일에 전류가 흐른다.' },
+            { k: 'B', t: '자기장 속 코일의 양쪽 도선이 반대 방향으로 힘을 받아 코일이 돈다.' },
+            { k: 'C', t: '코일이 반 바퀴 돌면 정류자가 전류 방향을 바꾼다.' },
+            { k: 'D', t: '다시 같은 방향으로 힘을 받아 계속 돈다.' }
         ];
         const MG_ORDER_SHOW = ['C', 'A', 'D', 'B'];
         function mgOrderRender() {
             document.getElementById('mg-order-btns').innerHTML = MG_ORDER_SHOW.map((k, i) => {
                 const it = MG_ORDER.find(o => o.k === k), used = MG.order.includes(k);
-                return `<button onclick="mgOrderPick('${k}')" ${used ? 'disabled' : ''} class="text-left px-3 py-2 rounded-xl border-2 text-xs font-semibold ${used ? 'bg-slate-100 border-slate-200 text-slate-400' : 'bg-white border-slate-200 text-slate-700 hover:bg-sky-50'}"><span class="font-extrabold mr-1">(${'가나다라'[i]})</span>${it.t}</button>`;
+                return `<button onclick="mgOrderPick('${k}')" ${used ? 'disabled' : ''} class="mg2-btn ${used ? 'off' : ''}" style="text-align:left"><b>(${'가나다라'[i]})</b> ${it.t}</button>`;
             }).join('');
-            document.getElementById('mg-order-pick').innerHTML = MG.order.length ? '내가 고른 순서: ' + MG.order.map(k => `(${'가나다라'[MG_ORDER_SHOW.indexOf(k)]})`).join(' → ') : '';
+            document.getElementById('mg-order-pick').innerHTML = MG.order.length ? '내 순서: ' + MG.order.map(k => `(${'가나다라'[MG_ORDER_SHOW.indexOf(k)]})`).join(' → ') : '';
         }
         function mgOrderPick(k) { MG.order.push(k); document.getElementById('mg-order-fb').textContent = ''; mgOrderRender(); }
         function mgOrderReset() { MG.order = []; document.getElementById('mg-order-fb').textContent = ''; mgOrderRender(); }
         function mgOrderCheck() {
             const fb = document.getElementById('mg-order-fb');
-            if (MG.order.length < 4) { fb.innerHTML = '<span class="text-amber-700">네 문장을 모두 순서대로 눌러 주세요.</span>'; return; }
+            if (MG.order.length < 4) { fb.innerHTML = '<span class="text-amber-700">네 문장을 모두 눌러 주세요.</span>'; return; }
             const ok = MG.order.join('') === 'ABCD';
-            fb.innerHTML = ok ? '<span class="text-emerald-700 font-bold">정답! (나) → (라) → (가) → (다) 순서가 계속 반복되며 전동기가 돌아요.</span>'
-                : '<span class="text-red-600">순서가 달라요. 먼저 코일에 극이 생겨야 힘을 받을 수 있어요. 느린 동작으로 다시 관찰해 보세요.</span>';
+            fb.innerHTML = ok ? '<span class="text-emerald-700 font-bold">정답! (나) → (라) → (가) → (다)가 반복돼요.</span>'
+                : '<span class="text-red-600">다시 해 보세요. 「느리게」로 관찰하면 도움이 돼요.</span>';
         }
 
         // ---------- ④ 스피커 ----------
@@ -3916,31 +3894,27 @@
             mgBtn('mg-k-sound', st.sound, 'amber');
             document.getElementById('mg-k-sound').textContent = st.sound ? '🔊 소리 끄기' : '🔈 소리 켜기';
             [1, 2, 3].forEach(l => mgBtn('mg-k-f' + l, st.f === l));
+            document.getElementById('mg-k-say').innerHTML = !st.on ? '⚪ 전류를 흘려 보세요.'
+                : `🔁 전류 방향이 바뀔 때마다 코일이 받는 힘도 바뀌어<br>진동판이 <b>앞뒤로 떨려요</b> → 🔊 소리<br>${['', '천천히 떨면 <b>낮은 음</b>', '<b>보통</b> 음', '빨리 떨면 <b>높은 음</b>'][st.f]}`;
             mgSpkDraw();
         }
         function mgSpkDraw() {
             const st = MG.spk, fv = [0, 0.6, 1.2, 2.4][st.f], ph = Math.sin(2 * Math.PI * fv * st.t);
             const dx = st.on ? 16 * ph : 0, cur = st.on ? Math.sign(ph) : 0;
             let h = '';
-            // 틀
             h += `<path d="M262 118 L450 40 M262 282 L450 360" stroke="#475569" stroke-width="3"/>`;
-            // 자석 (고정)
             h += `<rect x="110" y="110" width="40" height="180" fill="#64748B"/><rect x="150" y="150" width="45" height="100" fill="${MGC.S}"/><rect x="195" y="150" width="45" height="100" fill="${MGC.N}"/>`;
-            h += mgText(172, 206, 'S', '#fff', 18, 'middle', '800') + mgText(217, 206, 'N', '#fff', 18, 'middle', '800');
-            h += mgText(175, 312, '고정된 자석', MGC.dim, 12);
-            // 코일 + 진동판 (움직임)
+            h += mgText(172, 208, 'S', '#fff', 20, 'middle', '800') + mgText(217, 208, 'N', '#fff', 20, 'middle', '800');
+            h += mgText(175, 316, '자석', MGC.dim, 13);
             const cx = 262 + dx;
             let coil = '';
             for (let y = 136; y <= 264; y += 12) coil += `<line x1="${cx - 12}" y1="${y}" x2="${cx + 12}" y2="${y + 4}" stroke="${MGC.copper}" stroke-width="4"/>`;
             h += coil;
             h += `<path d="M${cx + 12} 136 L${430 + dx * 0.9} 60 Q${452 + dx} 200 ${430 + dx * 0.9} 340 L${cx + 12} 264" fill="rgba(226,232,240,0.12)" stroke="#E2E8F0" stroke-width="3"/>`;
-            h += mgText(cx, 128, '코일', '#FDE68A', 12) + mgText(470, 30, '진동판', MGC.ink, 12);
+            h += mgText(cx, 126, '코일', '#FDE68A', 13) + mgText(470, 30, '진동판', MGC.ink, 13);
             if (st.on) {
-                const face = cur > 0 ? 'N' : 'S';
-                h += mgPole(cx - 26, 200, face, 11);
-                h += mgText(cx, 300, `전류 ${cur > 0 ? '↑' : '↓'}`, '#FDE68A', 12);
-                h += cur > 0 ? mgArrow(cx + 20, 112, cx + 50, 112, '#FCA5A5', 3, 8) : mgArrow(cx + 50, 112, cx + 20, 112, '#6EE7B7', 3, 8);
-                // 음파
+                h += mgPole(cx - 26, 200, cur > 0 ? 'N' : 'S', 12);
+                h += cur > 0 ? mgArrow(cx + 20, 104, cx + 56, 104, '#FCA5A5', 4, 9) : mgArrow(cx + 56, 104, cx + 20, 104, '#6EE7B7', 4, 9);
                 const lam = [0, 110, 70, 42][st.f];
                 for (let i = 0; i < 6; i++) {
                     const x = 470 + ((st.t * fv * lam + i * lam) % (lam * 4));
@@ -3949,39 +3923,35 @@
                     h += `<path d="M${x.toFixed(1)} 110 Q${(x + 26).toFixed(1)} 200 ${x.toFixed(1)} 290" fill="none" stroke="#7DD3FC" stroke-width="3" opacity="${op.toFixed(2)}"/>`;
                 }
             }
-            h += mgText(20, 30, st.on ? '코일에 흐르는 전류 방향이 계속 바뀌어요 → 코일이 받는 힘도 계속 바뀌어요' : '전류를 흘려 보세요', st.on ? MGC.ink : MGC.dim, 13, 'start');
             document.getElementById('mg-svg-spk').innerHTML = h;
         }
 
         const MG_CARDS = [
-            { n: '전자석 기중기', e: '🏗️', a: 0, ex: '코일에 전류를 흘리면 전자석이 되어 고철을 들어 올리고, 전류를 끊으면 내려놓아요.' },
-            { n: '자기 부상 열차', e: '🚄', a: 0, ex: '전자석이 만드는 자기장으로 열차를 선로 위에 띄워요.' },
-            { n: '인덕션 레인지', e: '🍳', a: 0, ex: '안쪽 코일에 전류가 흐를 때 생기는 자기장으로 조리 도구에 에너지를 전달해요.' },
-            { n: '드론의 전동기', e: '🚁', a: 1, ex: '자석과 전류가 흐르는 코일 사이의 힘으로 날개를 회전시켜요.' },
-            { n: '전기 자전거', e: '🚲', a: 1, ex: '전동기가 바퀴에 힘을 작용해 언덕길도 수월하게 올라가게 해요.' },
-            { n: '스피커·헤드폰', e: '🎧', a: 1, ex: '코일이 자석으로부터 힘을 받아 진동판을 떨게 해 소리를 내요.' }
+            { n: '전자석 기중기', e: '🏗️', a: 0, ex: '전류를 흘리면 전자석이 되어 고철을 들어 올려요.' },
+            { n: '자기 부상 열차', e: '🚄', a: 0, ex: '전자석의 자기장으로 열차를 띄워요.' },
+            { n: '인덕션 레인지', e: '🍳', a: 0, ex: '코일의 자기장으로 냄비에 에너지를 전달해요.' },
+            { n: '드론의 전동기', e: '🚁', a: 1, ex: '코일이 힘을 받아 날개를 돌려요.' },
+            { n: '전기 자전거', e: '🚲', a: 1, ex: '전동기가 바퀴를 돌려요.' },
+            { n: '스피커·헤드폰', e: '🎧', a: 1, ex: '코일이 힘을 받아 진동판을 떨게 해요.' }
         ];
         function mgCards() {
             document.getElementById('mg-cards').innerHTML = MG_CARDS.map((c, i) => `
                 <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
                     <div class="font-bold text-slate-800"><span class="text-2xl mr-1">${c.e}</span>${c.n}</div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button onclick="mgCardPick(${i},0)" id="mg-card-${i}-0" class="py-1.5 rounded-lg text-xs font-bold border-2 bg-white border-slate-200 text-slate-600">코일의 자기장</button>
-                        <button onclick="mgCardPick(${i},1)" id="mg-card-${i}-1" class="py-1.5 rounded-lg text-xs font-bold border-2 bg-white border-slate-200 text-slate-600">코일이 받는 힘</button>
+                    <div class="mg2-row">
+                        <button onclick="mgCardPick(${i},0)" id="mg-card-${i}-0" class="mg2-btn">🧲 자기장</button>
+                        <button onclick="mgCardPick(${i},1)" id="mg-card-${i}-1" class="mg2-btn">🔄 힘(움직임)</button>
                     </div>
                     <p id="mg-card-${i}-fb" class="text-xs min-h-[16px]"></p>
                 </div>`).join('');
         }
         function mgCardPick(i, a) {
             const c = MG_CARDS[i], ok = c.a === a;
-            [0, 1].forEach(j => {
-                const b = document.getElementById(`mg-card-${i}-${j}`);
-                b.className = 'py-1.5 rounded-lg text-xs font-bold border-2 ' + (j === a ? (ok ? 'bg-emerald-50 border-emerald-500 text-emerald-800' : 'bg-red-50 border-red-400 text-red-700') : 'bg-white border-slate-200 text-slate-600');
-            });
-            document.getElementById(`mg-card-${i}-fb`).innerHTML = ok ? `<span class="text-emerald-700 font-bold">정답!</span> ${c.ex}` : `<span class="text-red-600">다시 생각해 보세요.</span> 이 기구에서 무엇이 움직이나요, 아니면 자석처럼 무언가를 끌거나 띄우나요?`;
+            [0, 1].forEach(j => mgSel(`mg-card-${i}-${j}`, j === a ? (ok ? 'go' : 'pick') : ''));
+            document.getElementById(`mg-card-${i}-fb`).innerHTML = ok ? `<span class="text-emerald-700 font-bold">정답!</span> ${c.ex}` : `<span class="text-red-600">다시!</span> 무언가를 돌리거나 떨게 하나요, 아니면 끌거나 띄우나요?`;
         }
 
-        // ---------- 5분 정리 ----------
+        // ---------- 정리 ----------
         const MG_SUM = [
             { q: '❶ ( ): 자기력이 작용하는 공간', a: ['자기장'] },
             { q: '코일에 ❷ ( )이/가 흐르면 코일 주위에 자기장이 생긴다.', a: ['전류'] },
@@ -4013,19 +3983,20 @@
         }
 
         // ---------- 이동·반복 ----------
-        const MG_ACTS = ['intro', 'wire', 'coil', 'swing', 'motor', 'use', 'sum'];
+        const MG_ACTS = ['intro', 'coil', 'swing', 'motor', 'use', 'sum'];
         function mgGo(act, cfg) {
+            if (!MG_ACTS.includes(act)) act = 'coil';
             MG.act = act;
-            const key = { intro: 'intro', wire: 'wire', coil: 'coil', swing: 'swing', motor: 'motor', use: 'spk' }[act];
+            const key = { intro: 'intro', coil: 'coil', swing: 'swing', motor: 'motor', use: 'spk' }[act];
             if (cfg && key) Object.assign(MG[key], cfg);
+            if (act === 'motor' && cfg) MG.motor.run = true;
             MG_ACTS.forEach(a => {
                 document.getElementById('mg-p-' + a).classList.toggle('hidden', a !== act);
-                mgBtn('mg-nav-' + a, a === act);
+                mgSel('mg-nav-' + a, a === act ? 'on' : '');
             });
             if (act === 'intro') mgIntro();
-            if (act === 'wire') mgWire();
             if (act === 'coil') { mgCoil(); mgTwo(); }
-            if (act === 'swing') { mgSwing(); mgFoil(); }
+            if (act === 'swing') mgSwing();
             if (act === 'motor') { mgMotorUI(); mgOrderRender(); }
             if (act === 'use') mgSpkUI();
             mgSpkAudio();
@@ -4036,11 +4007,12 @@
             mgLast = t;
             const visible = !document.getElementById('sec-mag').classList.contains('hidden');
             if (visible && MG.act === 'motor') {
-                mgMotorStep(dtReal * (MG.motor.slow ? 0.2 : 1));
-                if (MG.motor.flash > 0) MG.motor.flash -= dtReal;
+                const st = MG.motor;
+                if (st.run) mgMotorStep(dtReal * (st.slow ? 0.2 : 1));
+                if (st.flash > 0) st.flash -= dtReal * (st.slow ? 0.5 : 1.4);
                 mgMotorDraw();
-                MG.motor.obsT -= dtReal;
-                if (MG.motor.obsT <= 0) { mgMotorObs(); MG.motor.obsT = 0.3; }
+                st.obsT -= dtReal;
+                if (st.obsT <= 0) { mgMotorObs(); st.obsT = 0.25; }
             }
             if (visible && MG.act === 'use' && MG.spk.on) { MG.spk.t += dtReal; mgSpkDraw(); }
             if (mgAudio && (!visible || MG.act !== 'use')) mgSpkAudio();
@@ -4049,12 +4021,11 @@
 
         window.addEventListener('load', () => {
             mgDraggable('mg-svg-intro', 'intro', 440, mgIntro);
-            mgDraggable('mg-svg-wire', 'wire', 440, mgWire);
             mgDraggable('mg-svg-coil', 'coil', 440, mgCoil);
-            mgChoice('mg-q-intro', ['N극에서 나와 S극으로', 'S극에서 나와 N극으로'], 0, '자석 바깥에서 자기장은 N극에서 나와 S극으로 들어가요.', [null, '나침반 바늘의 N극이 가리키는 방향을 따라가 보세요. 자석의 N극 근처 나침반은 어느 쪽을 가리키나요?']);
-            mgChoice('mg-q-coil', ['증가', '감소'], 0, '전류가 세지면 코일 주위의 자기장도 세져요. 클립이 더 많이 끌려오는 것으로 확인할 수 있어요.', [null, '전류를 세게 했을 때 클립이 어떻게 움직였는지 확인해 보세요.']);
-            mgChoice('mg-q-swing', ['지금과 같은 방향으로 움직인다', '지금과 반대 방향으로 움직인다', '움직이지 않는다'], 0, '자석과 전류 중 하나만 바꾸면 힘이 반대가 되지만, 둘 다 바꾸면 두 번 반대가 되어 원래 방향으로 돌아와요. 직접 눌러서 확인해 보세요!',
-                [null, '하나만 바꾸면 반대가 되지요. 그런데 둘 다 바꾸면 어떻게 될까요? 과정 3과 4를 차례로 눌러 확인해 보세요.', '코일에 전류가 흐르고 자석이 있으면 힘은 항상 작용해요.']);
+            mgMotorDrag();
+            mgChoice('mg-q-intro', ['N극 → S극', 'S극 → N극'], 0, '자석 바깥에서 자기장은 N극에서 나와 S극으로 들어가요.', [null, '자석의 N극 근처 나침반은 어느 쪽을 가리키나요?']);
+            mgChoice('mg-q-swing', ['지금과 같은 쪽', '반대쪽', '안 움직임'], 0, '하나만 바꾸면 반대, 둘 다 바꾸면 원래대로! 직접 눌러 확인해 보세요.',
+                [null, '하나만 바꾸면 반대예요. 둘 다 바꾸면? 직접 눌러 보세요.', '전류와 자석이 있으면 힘은 항상 작용해요.']);
             mgCards(); mgSumRender();
             mgGo('intro');
             requestAnimationFrame(mgTick);
